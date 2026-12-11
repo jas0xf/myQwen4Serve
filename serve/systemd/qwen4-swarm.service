@@ -1,0 +1,22 @@
+[Unit]
+Description=myQwen4Serve 3-GPU DP3 Seal2 + Optimal Tree Verification Swarm
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=simple
+Environment=SWARM_BACKENDS=http://127.0.0.1:18150@5,http://127.0.0.1:18151@5,http://127.0.0.1:18152@4
+Environment=SWARM_PROXY_HOST=127.0.0.1
+Environment=SWARM_PROXY_PORT=18042
+# Populate MODEL_DIR, DRAFTER_DIR, VLLM_IMAGE, SEAL2_OVERLAY, SEALKV_SRC, RESOLVER_SO in an env file:
+EnvironmentFile=-%h/.config/myqwen4serve.env
+ExecStartPre=/bin/bash %h/myQwen4Serve/serve/launch_dp3.sh start
+ExecStart=/usr/bin/python3 -u %h/myQwen4Serve/serve/swarm_proxy.py
+ExecStop=/bin/bash %h/myQwen4Serve/serve/launch_dp3.sh stop
+Restart=on-failure
+RestartSec=20
+TimeoutStartSec=900
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target

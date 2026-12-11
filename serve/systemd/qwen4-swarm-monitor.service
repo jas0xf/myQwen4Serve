@@ -1,0 +1,12 @@
+[Unit]
+Description=myQwen4Serve Live Stall & Throughput Monitor
+After=qwen4-swarm.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u %h/myQwen4Serve/serve/swarm_monitor.py --watch --interval 5 --out %h/myQwen4Serve/logs/swarm-monitor.jsonl
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

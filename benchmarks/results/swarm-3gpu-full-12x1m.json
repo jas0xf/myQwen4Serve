@@ -1,0 +1,787 @@
+{
+  "config": {
+    "tp2_agents": 8,
+    "gpu1_agents": 4,
+    "target_cached_tokens": 999936,
+    "phase1_only": false
+  },
+  "priming": [
+    {
+      "agent_id": 0,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 2.11,
+      "prefill_tok_s": 473828.6
+    },
+    {
+      "agent_id": 1,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 1.33,
+      "prefill_tok_s": 750966.9
+    },
+    {
+      "agent_id": 2,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 0.82,
+      "prefill_tok_s": 1215170.3
+    },
+    {
+      "agent_id": 3,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 0.77,
+      "prefill_tok_s": 1299238.8
+    },
+    {
+      "agent_id": 4,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 0.76,
+      "prefill_tok_s": 1309283.0
+    },
+    {
+      "agent_id": 5,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 0.73,
+      "prefill_tok_s": 1361331.7
+    },
+    {
+      "agent_id": 6,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 0.66,
+      "prefill_tok_s": 1514218.3
+    },
+    {
+      "agent_id": 7,
+      "replica": "tp2",
+      "prompt_tokens": 999952,
+      "cached_tokens": 999936,
+      "prime_s": 0.44,
+      "prefill_tok_s": 2265245.6
+    },
+    {
+      "agent_id": 8,
+      "replica": "gpu1",
+      "prompt_tokens": 999952,
+      "cached_tokens": 0,
+      "prime_s": 207.38,
+      "prefill_tok_s": 4821.7
+    },
+    {
+      "agent_id": 9,
+      "replica": "gpu1",
+      "prompt_tokens": 999952,
+      "cached_tokens": 0,
+      "prime_s": 220.85,
+      "prefill_tok_s": 4527.8
+    },
+    {
+      "agent_id": 10,
+      "replica": "gpu1",
+      "prompt_tokens": 999952,
+      "cached_tokens": 0,
+      "prime_s": 236.07,
+      "prefill_tok_s": 4235.9
+    },
+    {
+      "agent_id": 11,
+      "replica": "gpu1",
+      "prompt_tokens": 999952,
+      "cached_tokens": 0,
+      "prime_s": 250.3,
+      "prefill_tok_s": 3995.1
+    }
+  ],
+  "waves": [
+    {
+      "wave": "12x1m_resume_256",
+      "num_agents": 12,
+      "max_tokens": 256,
+      "wall_s": 28.748,
+      "total_output_tokens": 3072,
+      "aggregate_e2e_tok_s": 106.86,
+      "aggregate_decode_tok_s": 110.65,
+      "sum_per_agent_decode_tok_s": 799.54,
+      "per_agent_decode_tok_s": {
+        "min": 14.55,
+        "median": 76.53,
+        "max": 161.08,
+        "tp2_median": 78.63,
+        "gpu1_median": 47.34
+      },
+      "ttft_s": {
+        "min": 1.094,
+        "median": 15.852,
+        "max": 25.589
+      },
+      "cached_hits_full": 12,
+      "needles_found": 7,
+      "tp2_metrics": {
+        "drafts": 873,
+        "draft_tokens": 6111,
+        "accepted": 1179,
+        "accept_pct": 19.29,
+        "per_pos": [
+          491,
+          272,
+          150,
+          91,
+          71,
+          54,
+          50
+        ],
+        "hisparse_hits": 203290703,
+        "hisparse_misses": 7958093,
+        "hisparse_hit_pct": 96.23,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "gpu1_metrics": {
+        "drafts": 418,
+        "draft_tokens": 2926,
+        "accepted": 616,
+        "accept_pct": 21.05,
+        "per_pos": [
+          257,
+          150,
+          86,
+          48,
+          34,
+          24,
+          17
+        ],
+        "hisparse_hits": 56139319,
+        "hisparse_misses": 1980281,
+        "hisparse_hit_pct": 96.59,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "mean_gpu_util_pct": {
+        "gpu0": 22.6,
+        "gpu1": 76.7,
+        "gpu2": 20.9
+      },
+      "min_ram_avail_mb": 16342,
+      "requests": [
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 1.7388,
+          "decode_s": 17.5285,
+          "total_s": 19.2673,
+          "decode_tok_s": 14.55,
+          "e2e_tok_s": 13.29,
+          "agent_id": 0,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-00-KEY-7300-AMPERE",
+          "needle_found": true,
+          "text_head": "[AGENT #00 ARCHIVE RECORD #1] verification code: **SWARM-AGENT-00-KEY-7300-AMPERE**\n\n---\n\n**Technical Status Report \u2014 Subsystem: Cache Format & KV Index Managem"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 15.9637,
+          "decode_s": 3.1004,
+          "total_s": 19.0641,
+          "decode_tok_s": 82.25,
+          "e2e_tok_s": 13.43,
+          "agent_id": 1,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-01-KEY-7437-AMPERE",
+          "needle_found": true,
+          "text_head": "[AGENT #01 ARCHIVE RECORD #1] verification code: **SWARM-AGENT-01-KEY-7437-AMPERE**\n\n---\n\n**Technical Status Report \u2014 Subsystem: Model Serving & Memory Allocati"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 16.2229,
+          "decode_s": 3.3848,
+          "total_s": 19.6077,
+          "decode_tok_s": 75.34,
+          "e2e_tok_s": 13.06,
+          "agent_id": 2,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-02-KEY-7574-AMPERE",
+          "needle_found": true,
+          "text_head": "The correct answer is (A) Seal2.\n\n**[AGENT #02 ARCHIVE RECORD #1] Verification Code:**\n`SWARM-AGENT-02-KEY-7574-AMPERE`\n\n**Technical Status Report \u2014 Subsystem: "
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 15.7285,
+          "decode_s": 2.9986,
+          "total_s": 18.7271,
+          "decode_tok_s": 85.04,
+          "e2e_tok_s": 13.67,
+          "agent_id": 3,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-03-KEY-7711-AMPERE",
+          "needle_found": true,
+          "text_head": "[AGENT #03 ARCHIVE RECORD #1] verification code: **SWARM-AGENT-03-KEY-7711-AMPERE**\n\n---\n\n**Technical Status Report \u2014 Agent #03 (Wave 1)**\n\n**Memory hierarchy:*"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 1.0938,
+          "decode_s": 16.8975,
+          "total_s": 17.9912,
+          "decode_tok_s": 15.09,
+          "e2e_tok_s": 14.23,
+          "agent_id": 4,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-04-KEY-7848-AMPERE",
+          "needle_found": false,
+          "text_head": "Swarm coordinator sync (Wave 1, Agent #04): First state your exact [AGENT #04 ARCHIVE RECORD #1] verification code verbatim, then write a detailed 200-word tech"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 15.8132,
+          "decode_s": 3.2815,
+          "total_s": 19.0947,
+          "decode_tok_s": 77.71,
+          "e2e_tok_s": 13.41,
+          "agent_id": 5,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-05-KEY-7985-AMPERE",
+          "needle_found": true,
+          "text_head": "[AGENT #05 ARCHIVE RECORD #1] verification code: SWARM-AGENT-05-KEY-7985-AMPERE\n\n**Technical Status Report \u2014 Agent #05 (Session #05)**\n\n**Memory hierarchy:** Th"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 15.8873,
+          "decode_s": 3.2056,
+          "total_s": 19.0929,
+          "decode_tok_s": 79.55,
+          "e2e_tok_s": 13.41,
+          "agent_id": 6,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-06-KEY-8122-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n\n**Verification Code:** `[AGENT #06 ARCHIVE RECORD #1]` \u2014 SWARM-06-ARCHIVE-1-VERIFIED\n\n---\n\n**Technical Status Report \u2014 Agent #"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 15.8163,
+          "decode_s": 1.5831,
+          "total_s": 17.3994,
+          "decode_tok_s": 161.08,
+          "e2e_tok_s": 14.71,
+          "agent_id": 7,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-07-KEY-8259-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# 1. \u9879\u76ee\u6982\u8ff0# 2. \u6838\u5fc3\u529f\u80fd# 3. \u6280\u672f\u67b6\u6784# 4. \u76ee\u5f55\u7ed3\u6784# 5. \u5173\u952e\u6587\u4ef6\u8bf4\u660e# 6. \u6784\u5efa\u4e0e\u8fd0\u884c# 7. \u914d\u7f6e\u8bf4\u660e# 8. \u4f9d\u8d56\u5173\u7cfb# 9. \u5f00\u53d1\u89c4\u8303# 10. \u5e38\u89c1\u95ee\u9898# 11. \u7248\u672c\u5386\u53f2# 12. \u9644\u5f55\n\nThe correct a"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 995328,
+          "completion_tokens": 256,
+          "ttft_s": 23.7889,
+          "decode_s": 3.9992,
+          "total_s": 27.7881,
+          "decode_tok_s": 63.76,
+          "e2e_tok_s": 9.21,
+          "agent_id": 8,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-08-KEY-8396-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# 1. \u9879\u76ee\u6982\u89c8#\n\nYou are a professional front-end code reviewer. When given a code diff (unified diff format), you:\n\n1. Read the dif"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 995328,
+          "completion_tokens": 256,
+          "ttft_s": 12.9555,
+          "decode_s": 15.7911,
+          "total_s": 28.7466,
+          "decode_tok_s": 16.15,
+          "e2e_tok_s": 8.91,
+          "agent_id": 9,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-09-KEY-8533-AMPERE",
+          "needle_found": true,
+          "text_head": "[AGENT #09 ARCHIVE RECORD #1] verification code: **SWARM-AGENT-09-KEY-8533-AMPERE**\n\n---\n\n**Technical Status Report \u2014 Agent #09 (Wave 1)**\n\n**Memory hierarchy:*"
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 995328,
+          "completion_tokens": 256,
+          "ttft_s": 25.5888,
+          "decode_s": 2.5995,
+          "total_s": 28.1883,
+          "decode_tok_s": 98.1,
+          "e2e_tok_s": 9.08,
+          "agent_id": 10,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-10-KEY-8670-AMPERE",
+          "needle_found": true,
+          "text_head": "[AGENT #10 ARCHIVE RECORD #1] verification code: **SWARM-AGENT-10-KEY-8670-AMPERE**\n\n---\n\n**TECHNICAL STATUS REPORT \u2014 AGENT #10 (Wave 1)**\n**Subsystems: Memory "
+        },
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 995328,
+          "completion_tokens": 256,
+          "ttft_s": 19.7243,
+          "decode_s": 8.2476,
+          "total_s": 27.9719,
+          "decode_tok_s": 30.92,
+          "e2e_tok_s": 9.15,
+          "agent_id": 11,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-11-KEY-8807-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n\n**Reasoning:** The reference note at the beginning of the text explicitly states: \"Reference note: the selected cache format i"
+        }
+      ]
+    },
+    {
+      "wave": "12x1m_resume_512",
+      "num_agents": 12,
+      "max_tokens": 512,
+      "wall_s": 25.013,
+      "total_output_tokens": 6144,
+      "aggregate_e2e_tok_s": 245.63,
+      "aggregate_decode_tok_s": 259.09,
+      "sum_per_agent_decode_tok_s": 1224.73,
+      "per_agent_decode_tok_s": {
+        "min": 29.99,
+        "median": 87.59,
+        "max": 220.24,
+        "tp2_median": 93.22,
+        "gpu1_median": 69.2
+      },
+      "ttft_s": {
+        "min": 1.346,
+        "median": 3.893,
+        "max": 19.868
+      },
+      "cached_hits_full": 12,
+      "needles_found": 1,
+      "tp2_metrics": {
+        "drafts": 1152,
+        "draft_tokens": 8064,
+        "accepted": 2956,
+        "accept_pct": 36.66,
+        "per_pos": [
+          809,
+          582,
+          433,
+          355,
+          302,
+          258,
+          217
+        ],
+        "hisparse_hits": 254718857,
+        "hisparse_misses": 9781451,
+        "hisparse_hit_pct": 96.3,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "gpu1_metrics": {
+        "drafts": 643,
+        "draft_tokens": 4501,
+        "accepted": 1414,
+        "accept_pct": 31.42,
+        "per_pos": [
+          440,
+          292,
+          204,
+          148,
+          127,
+          108,
+          95
+        ],
+        "hisparse_hits": 80657466,
+        "hisparse_misses": 3092054,
+        "hisparse_hit_pct": 96.31,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "mean_gpu_util_pct": {
+        "gpu0": 32.5,
+        "gpu1": 95.6,
+        "gpu2": 37.5
+      },
+      "min_ram_avail_mb": 16303,
+      "requests": [
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 4.2016,
+          "decode_s": 3.9704,
+          "total_s": 8.172,
+          "decode_tok_s": 128.7,
+          "e2e_tok_s": 62.65,
+          "agent_id": 0,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-00-KEY-7300-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# 10.1. Introduction\n\nThe `swarm` package provides a framework for running multiple agents in parallel, coordinated by a centra"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 2.1366,
+          "decode_s": 5.291,
+          "total_s": 7.4275,
+          "decode_tok_s": 96.58,
+          "e2e_tok_s": 68.93,
+          "agent_id": 1,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-01-KEY-7437-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# \u7b2c1\u7ae0 \u521d\u6b69\u7684\u306a\u6570\u5024\u64cd\u4f5c\n\n## 1.1 \u6570\u5024\u306e\u4f5c\u6210\n\n\u6570\u5024\u306e\u4f5c\u6210\u306f\u3001\u7d44\u307f\u8fbc\u307f\u95a2\u6570 `int()`\u3001`float()`\u3001`complex()` \u3092\u4f7f\u7528\u3057\u307e\u3059\u3002\n\n```python\nint(3)        # 3\nint(3.7)      # "
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 1.3458,
+          "decode_s": 5.9916,
+          "total_s": 7.3374,
+          "decode_tok_s": 85.29,
+          "e2e_tok_s": 69.78,
+          "agent_id": 2,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-02-KEY-7574-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# 100% Free Online Aptitude Test on Profit and Loss - Quantitative Aptitude - General Aptitude - MBA Entrance Exam - Placement "
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 3.8912,
+          "decode_s": 5.9902,
+          "total_s": 9.8813,
+          "decode_tok_s": 85.31,
+          "e2e_tok_s": 51.81,
+          "agent_id": 3,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-03-KEY-7711-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.> **SWARM AGENT #03 \u2014 ARCHIVE RECORD #1 VERIFICATION & WAVE 2 EXECUTION PLAN**\n\n---\n\n## 1. Verification Code Confirmation\n\n**[AG"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 3.8926,
+          "decode_s": 4.7279,
+          "total_s": 8.6205,
+          "decode_tok_s": 108.08,
+          "e2e_tok_s": 59.39,
+          "agent_id": 4,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-04-KEY-7848-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n\n\nThe reference note explicitly states: \"the selected cache format is Seal2. The answer to the question is choice A.\"\n\nThe corr"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 3.8935,
+          "decode_s": 3.1603,
+          "total_s": 7.0538,
+          "decode_tok_s": 161.69,
+          "e2e_tok_s": 72.58,
+          "agent_id": 5,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-05-KEY-7985-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# \u7b2c1\u7ae0 \u7eea\u8bba\n\n## 1.1 \u7814\u7a76\u80cc\u666f\u4e0e\u610f\u4e49\n\n## 1.2 \u56fd\u5185\u5916\u7814\u7a76\u73b0\u72b6\n\n## 1.3 \u7814\u7a76\u5185\u5bb9\u4e0e\u65b9\u6cd5\n\n# \u7b2c2\u7ae0 \u76f8\u5173\u7406\u8bba\u57fa\u7840\n\n## 2.1 \u57fa\u7840\u7406\u8bba\n\n## 2.2 \u5173\u952e\u6280\u672f\n\n## 2.3 \u672c\u7ae0\u5c0f\u7ed3\n\n# \u7b2c3\u7ae0 \u7cfb\u7edf\u8bbe\u8ba1\n\n## 3"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 2.1353,
+          "decode_s": 5.6865,
+          "total_s": 7.8219,
+          "decode_tok_s": 89.86,
+          "e2e_tok_s": 65.46,
+          "agent_id": 6,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-06-KEY-8122-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# \u4e3a\u4ec0\u4e48\u5728vLLM\u4e2d\uff0cKV\u7f13\u5b58\u7684\u5185\u5b58\u5206\u914d\u662f\u201c\u6309\u9700\u201d\u8fdb\u884c\u7684\uff1f\n\n## \u95ee\u9898\n\n\u4e3a\u4ec0\u4e48\u5728vLLM\u4e2d\uff0cKV\u7f13\u5b58\u7684\u5185\u5b58\u5206\u914d\u662f\u201c\u6309\u9700\u201d\u8fdb\u884c\u7684\uff1f\n\n## \u95ee\u9898\u80cc\u666f\n\n\u5728vLLM\u4e2d\uff0cKV\u7f13\u5b58\u7684\u5185\u5b58\u5206\u914d\u662f\u201c\u6309\u9700\u201d\u8fdb\u884c\u7684\u3002\u8fd9\u610f\u5473\u7740\uff0c\u5728\u6a21\u578b\u5f00\u59cb\u751f\u6210token\u65f6\uff0cKV\u7f13\u5b58\u7684"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 999936,
+          "completion_tokens": 512,
+          "ttft_s": 1.7785,
+          "decode_s": 6.3396,
+          "total_s": 8.118,
+          "decode_tok_s": 80.6,
+          "e2e_tok_s": 63.07,
+          "agent_id": 7,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-07-KEY-8259-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# \u4e3a\u4ec0\u4e48 1000000 tokens \u7684\u4e0a\u4e0b\u6587\u7a97\u53e3\u9700\u8981 128GB KV \u7f13\u5b58\uff1f\n\n## \u95ee\u9898\n\n\u7528\u6237\u95ee\uff1a1000000 tokens \u7684\u4e0a\u4e0b\u6587\u7a97\u53e3\u9700\u8981 128GB KV \u7f13\u5b58\uff0c\u4e3a\u4ec0\u4e48\uff1f\n\n## \u8ba1\u7b97\u8fc7\u7a0b\n\nKV \u7f13\u5b58\u5927\u5c0f\u7684\u516c\u5f0f\uff1a\n\n```\nKV c"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 995328,
+          "completion_tokens": 512,
+          "ttft_s": 19.8678,
+          "decode_s": 2.3202,
+          "total_s": 22.188,
+          "decode_tok_s": 220.24,
+          "e2e_tok_s": 23.08,
+          "agent_id": 8,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-08-KEY-8396-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n\n**Reasoning:**\n\nThe reference note at the beginning of the text states: \"Reference note: the selected cache format is Seal2. T"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 995328,
+          "completion_tokens": 512,
+          "ttft_s": 13.731,
+          "decode_s": 9.1323,
+          "total_s": 22.8632,
+          "decode_tok_s": 55.96,
+          "e2e_tok_s": 22.39,
+          "agent_id": 9,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-09-KEY-8533-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# 10.1. Introduction\n# 10.2. Building a Simple Router\n# 10.3. Connection Handling\n# 10.4. Pipelining\n# 10.5. Other Optimization"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 995328,
+          "completion_tokens": 512,
+          "ttft_s": 18.1002,
+          "decode_s": 6.1994,
+          "total_s": 24.2996,
+          "decode_tok_s": 82.43,
+          "e2e_tok_s": 21.07,
+          "agent_id": 10,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-10-KEY-8670-AMPERE",
+          "needle_found": false,
+          "text_head": "The correct answer is (A) Seal2.\n# 10.1.2-P01\n# Agent Swarm \u2014 Task 01: Environment Bootstrap & Baseline\n\n## System Prompt\n\nYou are **Agent #10** in a 12-agent s"
+        },
+        {
+          "prompt_tokens": 1000008,
+          "cached_tokens": 995328,
+          "completion_tokens": 512,
+          "ttft_s": 7.8359,
+          "decode_s": 17.0397,
+          "total_s": 24.8755,
+          "decode_tok_s": 29.99,
+          "e2e_tok_s": 20.58,
+          "agent_id": 11,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-11-KEY-8807-AMPERE",
+          "needle_found": true,
+          "text_head": "The correct answer is (A) Seal2.\n\n\n## Agent #11 Archive Record #1 \u2014 Verification\n\n**Verification code (re-confirmed):** `SWARM-AGENT-11-KEY-8807-AMPERE`\n\n- Agen"
+        }
+      ]
+    },
+    {
+      "wave": "single_1m_burst_tp2",
+      "num_agents": 1,
+      "max_tokens": 256,
+      "wall_s": 4.159,
+      "total_output_tokens": 256,
+      "aggregate_e2e_tok_s": 61.55,
+      "aggregate_decode_tok_s": 74.7,
+      "sum_per_agent_decode_tok_s": 76.42,
+      "per_agent_decode_tok_s": {
+        "min": 76.42,
+        "median": 76.42,
+        "max": 76.42,
+        "tp2_median": 76.42,
+        "gpu1_median": null
+      },
+      "ttft_s": {
+        "min": 0.745,
+        "median": 0.745,
+        "max": 0.745
+      },
+      "cached_hits_full": 1,
+      "needles_found": 1,
+      "tp2_metrics": {
+        "drafts": 134,
+        "draft_tokens": 938,
+        "accepted": 124,
+        "accept_pct": 13.22,
+        "per_pos": [
+          61,
+          29,
+          14,
+          7,
+          5,
+          4,
+          4
+        ],
+        "hisparse_hits": 39071543,
+        "hisparse_misses": 1339937,
+        "hisparse_hit_pct": 96.68,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "gpu1_metrics": {
+        "drafts": 0,
+        "draft_tokens": 0,
+        "accepted": 0,
+        "accept_pct": 0.0,
+        "per_pos": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hisparse_hits": 0,
+        "hisparse_misses": 0,
+        "hisparse_hit_pct": 100.0,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "mean_gpu_util_pct": {
+        "gpu0": 53.5,
+        "gpu1": 25,
+        "gpu2": 62.2
+      },
+      "min_ram_avail_mb": 16874,
+      "requests": [
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 999936,
+          "completion_tokens": 256,
+          "ttft_s": 0.7451,
+          "decode_s": 3.3369,
+          "total_s": 4.082,
+          "decode_tok_s": 76.42,
+          "e2e_tok_s": 62.71,
+          "agent_id": 0,
+          "replica": "tp2",
+          "needle": "SWARM-AGENT-00-KEY-7300-AMPERE",
+          "needle_found": true,
+          "text_head": "**[AGENT #00 ARCHIVE RECORD #1] verification code:**\n\n`SWARM-AGENT-00-KEY-7300-AMPERE`\n\n---\n\n**Technical Status Report \u2014 Agent #00 (Session #00)**\n\n**Memory hie"
+        }
+      ]
+    },
+    {
+      "wave": "single_1m_burst_gpu1",
+      "num_agents": 1,
+      "max_tokens": 256,
+      "wall_s": 7.262,
+      "total_output_tokens": 256,
+      "aggregate_e2e_tok_s": 35.25,
+      "aggregate_decode_tok_s": 118.46,
+      "sum_per_agent_decode_tok_s": 121.66,
+      "per_agent_decode_tok_s": {
+        "min": 121.66,
+        "median": 121.66,
+        "max": 121.66,
+        "tp2_median": null,
+        "gpu1_median": 121.66
+      },
+      "ttft_s": {
+        "min": 5.109,
+        "median": 5.109,
+        "max": 5.109
+      },
+      "cached_hits_full": 1,
+      "needles_found": 1,
+      "tp2_metrics": {
+        "drafts": 0,
+        "draft_tokens": 0,
+        "accepted": 0,
+        "accept_pct": 0.0,
+        "per_pos": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hisparse_hits": 0,
+        "hisparse_misses": 0,
+        "hisparse_hit_pct": 100.0,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "gpu1_metrics": {
+        "drafts": 127,
+        "draft_tokens": 889,
+        "accepted": 128,
+        "accept_pct": 14.4,
+        "per_pos": [
+          66,
+          29,
+          16,
+          8,
+          5,
+          2,
+          2
+        ],
+        "hisparse_hits": 18494915,
+        "hisparse_misses": 723409,
+        "hisparse_hit_pct": 96.24,
+        "hisparse_h2d_mb": 0.0,
+        "host_pool_usage_pct": 0.0
+      },
+      "mean_gpu_util_pct": {
+        "gpu0": 8.7,
+        "gpu1": 85.3,
+        "gpu2": 11.7
+      },
+      "min_ram_avail_mb": 16891,
+      "requests": [
+        {
+          "prompt_tokens": 1000012,
+          "cached_tokens": 995328,
+          "completion_tokens": 256,
+          "ttft_s": 5.1094,
+          "decode_s": 2.0961,
+          "total_s": 7.2055,
+          "decode_tok_s": 121.66,
+          "e2e_tok_s": 35.53,
+          "agent_id": 8,
+          "replica": "gpu1",
+          "needle": "SWARM-AGENT-08-KEY-8396-AMPERE",
+          "needle_found": true,
+          "text_head": "**[AGENT #08 ARCHIVE RECORD #1] verification code:** `SWARM-AGENT-08-KEY-8396-AMPERE`\n\n---\n\n**Technical Status Report \u2014 Agent #08 (Wave 1)**\n\n**Memory hierarchy"
+        }
+      ]
+    }
+  ],
+  "priming_wall_s": 914.65
+}

@@ -1,0 +1,102 @@
+{
+  "DP3_3xTP1_temp0_THINK": [
+    {
+      "c": 1,
+      "wall_s": 1.365,
+      "dec_wall_s": 1.306,
+      "agg_e2e_tok_s": 281.3,
+      "agg_dec_tok_s": 294.0,
+      "per_req_med_tok_s": 294.0,
+      "per_req_min_tok_s": 294.0,
+      "accept_pct": 34.3,
+      "tok_per_round": 3.4,
+      "gpu_util": "94%/4%/23%"
+    },
+    {
+      "c": 3,
+      "wall_s": 1.526,
+      "dec_wall_s": 1.462,
+      "agg_e2e_tok_s": 754.7,
+      "agg_dec_tok_s": 788.1,
+      "per_req_med_tok_s": 264.7,
+      "per_req_min_tok_s": 262.7,
+      "accept_pct": 31.3,
+      "tok_per_round": 3.19,
+      "gpu_util": "99%/67%/75%"
+    },
+    {
+      "c": 12,
+      "wall_s": 3.713,
+      "dec_wall_s": 3.506,
+      "agg_e2e_tok_s": 1241.0,
+      "agg_dec_tok_s": 1314.3,
+      "per_req_med_tok_s": 192.6,
+      "per_req_min_tok_s": 109.5,
+      "accept_pct": 39.0,
+      "tok_per_round": 3.0,
+      "gpu_util": "67%/59%/63%"
+    },
+    {
+      "c": 24,
+      "wall_s": 2.977,
+      "dec_wall_s": 2.723,
+      "agg_e2e_tok_s": 3096.0,
+      "agg_dec_tok_s": 3384.8,
+      "per_req_med_tok_s": 152.5,
+      "per_req_min_tok_s": 141.0,
+      "accept_pct": 44.4,
+      "tok_per_round": 2.81,
+      "gpu_util": "84%/89%/90%"
+    }
+  ],
+  "DP3_3xTP1_temp06_THINK": [
+    {
+      "c": 1,
+      "wall_s": 1.697,
+      "dec_wall_s": 1.405,
+      "agg_e2e_tok_s": 226.3,
+      "agg_dec_tok_s": 273.3,
+      "per_req_med_tok_s": 273.3,
+      "per_req_min_tok_s": 273.3,
+      "accept_pct": 31.3,
+      "tok_per_round": 3.19,
+      "gpu_util": "77%/22%/25%"
+    },
+    {
+      "c": 3,
+      "wall_s": 1.923,
+      "dec_wall_s": 1.604,
+      "agg_e2e_tok_s": 599.2,
+      "agg_dec_tok_s": 718.3,
+      "per_req_med_tok_s": 278.8,
+      "per_req_min_tok_s": 239.4,
+      "accept_pct": 31.1,
+      "tok_per_round": 3.18,
+      "gpu_util": "75%/62%/62%"
+    },
+    {
+      "c": 12,
+      "wall_s": 2.529,
+      "dec_wall_s": 2.46,
+      "agg_e2e_tok_s": 1822.2,
+      "agg_dec_tok_s": 1872.9,
+      "per_req_med_tok_s": 182.8,
+      "per_req_min_tok_s": 156.1,
+      "accept_pct": 35.1,
+      "tok_per_round": 2.8,
+      "gpu_util": "70%/79%/88%"
+    },
+    {
+      "c": 24,
+      "wall_s": 3.133,
+      "dec_wall_s": 3.024,
+      "agg_e2e_tok_s": 2942.0,
+      "agg_dec_tok_s": 3047.1,
+      "per_req_med_tok_s": 146.6,
+      "per_req_min_tok_s": 127.0,
+      "accept_pct": 42.2,
+      "tok_per_round": 2.72,
+      "gpu_util": "90%/91%/82%"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "label": "B_tree_N7_cg_exact",
+  "results": [
+    {
+      "name": "c1_t0",
+      "c": 1,
+      "temp": 0.0,
+      "toks": 384,
+      "wall_s": 1.337,
+      "agg_e2e_tok_s": 287.2,
+      "agg_dec_tok_s": 299.8,
+      "med_req_dec_tok_s": 300.0,
+      "tok_per_round": 3.072,
+      "acc_pct": 29.6,
+      "pos0": 0.912,
+      "pos1": 0.608,
+      "pos2": 0.312
+    },
+    {
+      "name": "c1_t06",
+      "c": 1,
+      "temp": 0.6,
+      "toks": 384,
+      "wall_s": 1.202,
+      "agg_e2e_tok_s": 319.3,
+      "agg_dec_tok_s": 335.2,
+      "med_req_dec_tok_s": 335.4,
+      "tok_per_round": 3.556,
+      "acc_pct": 36.5,
+      "pos0": 0.889,
+      "pos1": 0.62,
+      "pos2": 0.333
+    },
+    {
+      "name": "c4_t0",
+      "c": 4,
+      "temp": 0.0,
+      "toks": 1024,
+      "wall_s": 2.79,
+      "agg_e2e_tok_s": 367.0,
+      "agg_dec_tok_s": 376.7,
+      "med_req_dec_tok_s": 179.7,
+      "tok_per_round": 3.21,
+      "acc_pct": 31.6,
+      "pos0": 0.878,
+      "pos1": 0.602,
+      "pos2": 0.348
+    },
+    {
+      "name": "c4_t06",
+      "c": 4,
+      "temp": 0.6,
+      "toks": 1024,
+      "wall_s": 1.902,
+      "agg_e2e_tok_s": 538.3,
+      "agg_dec_tok_s": 559.1,
+      "med_req_dec_tok_s": 173.3,
+      "tok_per_round": 3.075,
+      "acc_pct": 29.6,
+      "pos0": 0.835,
+      "pos1": 0.559,
+      "pos2": 0.312
+    },
+    {
+      "name": "c8_t0",
+      "c": 8,
+      "temp": 0.0,
+      "toks": 2048,
+      "wall_s": 2.67,
+      "agg_e2e_tok_s": 767.0,
+      "agg_dec_tok_s": 789.9,
+      "med_req_dec_tok_s": 113.3,
+      "tok_per_round": 3.022,
+      "acc_pct": 28.9,
+      "pos0": 0.86,
+      "pos1": 0.543,
+      "pos2": 0.304
+    },
+    {
+      "name": "c8_t06",
+      "c": 8,
+      "temp": 0.6,
+      "toks": 2048,
+      "wall_s": 2.695,
+      "agg_e2e_tok_s": 760.0,
+      "agg_dec_tok_s": 782.7,
+      "med_req_dec_tok_s": 109.8,
+      "tok_per_round": 3.04,
+      "acc_pct": 29.1,
+      "pos0": 0.845,
+      "pos1": 0.546,
+      "pos2": 0.324
+    }
+  ],
+  "parity_texts": [
+    "The user wants: a lock-free ring buffer (SPSC presumably, using atomics), a red-black tree with delete, and then a step-by-step time complexity explanation. Concise expert systems engineer persona, Session 100. Let me write clean, correct code.\n\nLock-free ring buffer: SPSC (single-producer single-consumer) is the classic lock-free design. Use `array` or list with power-of-two capacity, head/tail indices with `threading`/`_thread` atomics \u2014 in Python, use `atomic` via `itertools`? Best approach: use `threading.Lock`? No, lock-free. Use `ctypes`-free approach: Python's GIL makes simple index reads/writes atomic for ints, but memory ordering isn't guaranteed. Use `queue`? Better: use `atomic` module from `atomicwrites`? Standard approach: use `threading.Event`/`Condition` for blocking but that's a lock.\n\nPractical clean implementation: SPSC ring buffer with power-of-two size, using `array('q')` for storage, and `head`/`tail` counters. For true lock-freedom in CPython, rely on GIL atomic",
+    "The user wants: (1) mathematical derivation of FlashAttention-2 online softmax tiling, (2) a Triton kernel skeleton with comments. Concise expert systems engineer persona, Session 101. Let me be rigorous but tight.\n\nKey math:\n- Attention: O = softmax(QK^T/\u221ad) V, softmax row-wise.\n- Naive: need full row of S = QK^T (N length) to compute max and sum exp \u2192 O(N\u00b2) HBM.\n- Online softmax recurrence: split row into blocks. Maintain running max m, running sum \u2113, running unnormalized output accumulator \u00d5.\n- Derivation:\n  - m^(k) = max(m^(k-1), max_j\u2208B_k s_j)\n  - \u2113^(k) = e^{m^(k-1)-m^(k)} \u2113^(k-1) + \u03a3_{j\u2208B_k} e^{s_j - m^(k)}\n  - \u00d5^(k) = e^{m^(k-1)-m^(k)} \u00d5^(k-1) + \u03a3_{j\u2208B_k} e^{s_j - m^(k)} V",
+    "The user asks about a subtle CUDA race condition in a warp-level reduction kernel when blockDim.x is not a power of two. Session 102 \u2014 implies prior context but we don't have it. Let me give a focused, expert answer.\n\nKey issue: warp-level reduction using `__shfl_down_sync` with a stride loop, and the classic bug: when blockDim.x is not a multiple of 32 (or not a power of two), the last warp is partially filled, and `__shfl_down_sync` with full mask 0xffffffff reads from lanes that don't exist / are inactive \u2014 undefined values. Also the classic \"subtle race\" is using `__syncthreads()` inside a divergent branch, or the shared-memory reduction where the number of warps is `blockDim.x/32` rounded down, so partial warp data is dropped.\n\nActually the classic subtle race: the \"last warp\" reduction. Let me think about what the actual race condition is.\n\nCommon pattern:\n\n```cuda\n__shared__ float smem[32];\nint lane = threadIdx.x & 31;\nint wid  = threadIdx.x >> 5;\nint nwarp = (blockDim.x +"
+  ]
+}

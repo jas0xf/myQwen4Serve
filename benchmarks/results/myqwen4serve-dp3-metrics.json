@@ -1,0 +1,1355 @@
+{
+  "schema": "myQwen4Serve-bench-v1 (aligned with llm-serving-bench v3.3 / Seppia / Strata)",
+  "timestamp_utc": "2026-12-11T02:51:30Z",
+  "model": "qwen4-35b-a3b",
+  "topology": "DP3 (3x TP1, zero PCIe AllReduce)",
+  "backend_ports": [
+    18150,
+    18151,
+    18152
+  ],
+  "proxy_url": "http://127.0.0.1:18042",
+  "system_before": {
+    "gpus": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40228,
+        "vram_free_mib": 256,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 43,
+        "power_w": 44.75
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40332,
+        "vram_free_mib": 152,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 38,
+        "power_w": 40.22
+      },
+      {
+        "gpu": 2,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 35558,
+        "vram_free_mib": 4926,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 43,
+        "power_w": 44.01
+      }
+    ],
+    "host_ram_gib": {
+      "MemTotal": 91.99,
+      "MemAvailable": 12.19,
+      "SwapTotal": 140.0,
+      "SwapFree": 132.34
+    }
+  },
+  "suites": {
+    "single": {
+      "temp_0_0": {
+        "short": {
+          "n_prompts": 4,
+          "max_tokens": 512,
+          "decode_tok_s_mean": 154.6,
+          "decode_tok_s_median": 154.7,
+          "decode_tok_s_peak": 164.2,
+          "e2e_tok_s_mean": 151.1,
+          "ttft_ms_median": 75.4,
+          "tpot_ms_median": 6.47,
+          "max_gap_ms_max": 35.5,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 803,
+            "accepted_tokens": 1246,
+            "tok_per_round": 2.552,
+            "pos_rates": {
+              "pos0": 0.7696,
+              "pos1": 0.457,
+              "pos2": 0.1955,
+              "pos3": 0.0797,
+              "pos4": 0.0374,
+              "pos5": 0.0087,
+              "pos6": 0.0037
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 413753,
+            "hisparse_misses": 84979,
+            "hisparse_h2d_mb": 87.02
+          },
+          "runs": [
+            {
+              "prompt_tokens": 44,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 81.8,
+              "decode_s": 3.199,
+              "total_s": 3.281,
+              "decode_tok_s": 159.75,
+              "e2e_tok_s": 156.07,
+              "tpot_ms": 6.26,
+              "max_gap_ms": 35.5,
+              "clean": true,
+              "text_head": "The user wants a concise, structured explanation of why B+ trees beat BSTs for database storage. Key points:\n\n1. **Node "
+            },
+            {
+              "prompt_tokens": 40,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 66.9,
+              "decode_s": 3.112,
+              "total_s": 3.179,
+              "decode_tok_s": 164.19,
+              "e2e_tok_s": 161.05,
+              "tpot_ms": 6.09,
+              "max_gap_ms": 23.3,
+              "clean": true,
+              "text_head": "The user wants a comparison of TCP Cubic and TCP BBR congestion control in 5 clear bullet points. Let me be accurate and"
+            },
+            {
+              "prompt_tokens": 49,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 69.0,
+              "decode_s": 3.522,
+              "total_s": 3.591,
+              "decode_tok_s": 145.08,
+              "e2e_tok_s": 142.57,
+              "tpot_ms": 6.893,
+              "max_gap_ms": 33.7,
+              "clean": true,
+              "text_head": "The user asks about false sharing in multi-core CPUs, its effect on MESI cache coherence, and how to eliminate it. This "
+            },
+            {
+              "prompt_tokens": 40,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 117.3,
+              "decode_s": 3.417,
+              "total_s": 3.534,
+              "decode_tok_s": 149.56,
+              "e2e_tok_s": 144.88,
+              "tpot_ms": 6.686,
+              "max_gap_ms": 33.8,
+              "clean": true,
+              "text_head": "The user asks about Raft vs Paxos: leader election and log commitment guarantees. Let me give a solid technical summary."
+            }
+          ]
+        },
+        "code": {
+          "n_prompts": 4,
+          "max_tokens": 1024,
+          "decode_tok_s_mean": 216.4,
+          "decode_tok_s_median": 209.7,
+          "decode_tok_s_peak": 251.8,
+          "e2e_tok_s_mean": 213.3,
+          "ttft_ms_median": 73.5,
+          "tpot_ms_median": 4.78,
+          "max_gap_ms_max": 37.9,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 1273,
+            "accepted_tokens": 2820,
+            "tok_per_round": 3.215,
+            "pos_rates": {
+              "pos0": 0.8845,
+              "pos1": 0.5954,
+              "pos2": 0.3417,
+              "pos3": 0.1948,
+              "pos4": 0.1053,
+              "pos5": 0.0613,
+              "pos6": 0.0322
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          },
+          "runs": [
+            {
+              "prompt_tokens": 53,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 69.4,
+              "decode_s": 5.258,
+              "total_s": 5.328,
+              "decode_tok_s": 194.55,
+              "e2e_tok_s": 192.21,
+              "tpot_ms": 5.14,
+              "max_gap_ms": 35.7,
+              "clean": true,
+              "text_head": "The user wants a complete, production-grade asyncio token-bucket rate limiter with:\n- per-key limits\n- burst capacity\n- "
+            },
+            {
+              "prompt_tokens": 63,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 68.3,
+              "decode_s": 5.076,
+              "total_s": 5.144,
+              "decode_tok_s": 201.55,
+              "e2e_tok_s": 199.07,
+              "tpot_ms": 4.961,
+              "max_gap_ms": 33.6,
+              "clean": true,
+              "text_head": "The user is asking for a complete implementation: an SPSC ring buffer in C++20, atomics with acquire/release, cache line"
+            },
+            {
+              "prompt_tokens": 59,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 78.5,
+              "decode_s": 4.697,
+              "total_s": 4.775,
+              "decode_tok_s": 217.82,
+              "e2e_tok_s": 214.45,
+              "tpot_ms": 4.591,
+              "max_gap_ms": 32.7,
+              "clean": true,
+              "text_head": "The user is asking for an LRU-K cache in Rust. LRU-K: evict based on the K-th most recent access (frequency-based recenc"
+            },
+            {
+              "prompt_tokens": 60,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 77.6,
+              "decode_s": 4.063,
+              "total_s": 4.14,
+              "decode_tok_s": 251.81,
+              "e2e_tok_s": 247.32,
+              "tpot_ms": 3.971,
+              "max_gap_ms": 37.9,
+              "clean": true,
+              "text_head": "The user is asking for CUDA C++ code: a warp-level inclusive/exclusive scan using __shfl_up_sync (Hillis-Steele), a bloc"
+            }
+          ]
+        },
+        "math": {
+          "n_prompts": 3,
+          "max_tokens": 1024,
+          "decode_tok_s_mean": 263.1,
+          "decode_tok_s_median": 260.8,
+          "decode_tok_s_peak": 278.8,
+          "e2e_tok_s_mean": 258.0,
+          "ttft_ms_median": 85.3,
+          "tpot_ms_median": 3.83,
+          "max_gap_ms_max": 34.2,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 696,
+            "accepted_tokens": 2382,
+            "tok_per_round": 4.422,
+            "pos_rates": {
+              "pos0": 0.954,
+              "pos1": 0.8003,
+              "pos2": 0.5977,
+              "pos3": 0.4296,
+              "pos4": 0.3017,
+              "pos5": 0.2055,
+              "pos6": 0.1336
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          },
+          "runs": [
+            {
+              "prompt_tokens": 65,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 71.1,
+              "decode_s": 3.923,
+              "total_s": 3.994,
+              "decode_tok_s": 260.79,
+              "e2e_tok_s": 256.4,
+              "tpot_ms": 3.834,
+              "max_gap_ms": 21.5,
+              "clean": true,
+              "text_head": "The user asks for the expected number of accepted tokens in speculative decoding with draft length K and constant per-to"
+            },
+            {
+              "prompt_tokens": 67,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 85.4,
+              "decode_s": 3.669,
+              "total_s": 3.754,
+              "decode_tok_s": 278.83,
+              "e2e_tok_s": 272.76,
+              "tpot_ms": 3.586,
+              "max_gap_ms": 34.2,
+              "clean": true,
+              "text_head": "We need to prove existence and uniqueness of Cholesky factorization for symmetric positive-definite $A \\in \\mathbb{R}^{n"
+            },
+            {
+              "prompt_tokens": 62,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 85.3,
+              "decode_s": 4.097,
+              "total_s": 4.183,
+              "decode_tok_s": 249.67,
+              "e2e_tok_s": 244.81,
+              "tpot_ms": 4.005,
+              "max_gap_ms": 33.0,
+              "clean": true,
+              "text_head": "We need to solve T(n) = 2T(n/2) + n log n via recursion tree, and verify \u0398(n log\u00b2 n).\n\nLet me write a thorough solution."
+            }
+          ]
+        }
+      },
+      "temp_0_6": {
+        "short": {
+          "n_prompts": 4,
+          "max_tokens": 512,
+          "decode_tok_s_mean": 171.4,
+          "decode_tok_s_median": 172.5,
+          "decode_tok_s_peak": 184.6,
+          "e2e_tok_s_mean": 167.5,
+          "ttft_ms_median": 74.1,
+          "tpot_ms_median": 5.81,
+          "max_gap_ms_max": 34.7,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 801,
+            "accepted_tokens": 1243,
+            "tok_per_round": 2.552,
+            "pos_rates": {
+              "pos0": 0.764,
+              "pos1": 0.4157,
+              "pos2": 0.2022,
+              "pos3": 0.0936,
+              "pos4": 0.0449,
+              "pos5": 0.0212,
+              "pos6": 0.01
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          },
+          "runs": [
+            {
+              "prompt_tokens": 44,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 69.2,
+              "decode_s": 2.854,
+              "total_s": 2.924,
+              "decode_tok_s": 179.02,
+              "e2e_tok_s": 175.13,
+              "tpot_ms": 5.586,
+              "max_gap_ms": 33.5,
+              "clean": true,
+              "text_head": "The user wants an explanation of why B+ trees are preferred over BSTs for database storage engines. Concise and structur"
+            },
+            {
+              "prompt_tokens": 40,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 69.1,
+              "decode_s": 3.272,
+              "total_s": 3.341,
+              "decode_tok_s": 156.17,
+              "e2e_tok_s": 153.24,
+              "tpot_ms": 6.403,
+              "max_gap_ms": 34.7,
+              "clean": true,
+              "text_head": "The user wants a comparison of TCP CUBIC and TCP BBR in 5 clear bullet points. Let me be accurate and technical.\n\nKey fa"
+            },
+            {
+              "prompt_tokens": 49,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 78.9,
+              "decode_s": 2.768,
+              "total_s": 2.847,
+              "decode_tok_s": 184.61,
+              "e2e_tok_s": 179.84,
+              "tpot_ms": 5.417,
+              "max_gap_ms": 29.3,
+              "clean": true,
+              "text_head": "The user asks about false sharing in multi-core CPUs, its effect on MESI cache coherence, and how to eliminate it. This "
+            },
+            {
+              "prompt_tokens": 40,
+              "cached_tokens": 0,
+              "completion_tokens": 512,
+              "ttft_ms": 82.6,
+              "decode_s": 3.079,
+              "total_s": 3.162,
+              "decode_tok_s": 165.96,
+              "e2e_tok_s": 161.94,
+              "tpot_ms": 6.026,
+              "max_gap_ms": 27.2,
+              "clean": true,
+              "text_head": "The user asks to summarize the difference between Raft and Paxos regarding leader election and log commitment guarantees"
+            }
+          ]
+        },
+        "code": {
+          "n_prompts": 4,
+          "max_tokens": 1024,
+          "decode_tok_s_mean": 198.7,
+          "decode_tok_s_median": 197.3,
+          "decode_tok_s_peak": 209.3,
+          "e2e_tok_s_mean": 196.0,
+          "ttft_ms_median": 77.5,
+          "tpot_ms_median": 5.07,
+          "max_gap_ms_max": 35.7,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 1373,
+            "accepted_tokens": 2724,
+            "tok_per_round": 2.984,
+            "pos_rates": {
+              "pos0": 0.8551,
+              "pos1": 0.5441,
+              "pos2": 0.2899,
+              "pos3": 0.1529,
+              "pos4": 0.0743,
+              "pos5": 0.0452,
+              "pos6": 0.0226
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          },
+          "runs": [
+            {
+              "prompt_tokens": 53,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 65.8,
+              "decode_s": 5.362,
+              "total_s": 5.428,
+              "decode_tok_s": 190.78,
+              "e2e_tok_s": 188.65,
+              "tpot_ms": 5.242,
+              "max_gap_ms": 21.6,
+              "clean": true,
+              "text_head": "The user wants a production-grade asyncio token bucket rate limiter with per-key limits, burst capacity, and wait-with-t"
+            },
+            {
+              "prompt_tokens": 63,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 77.6,
+              "decode_s": 4.887,
+              "total_s": 4.964,
+              "decode_tok_s": 209.34,
+              "e2e_tok_s": 206.27,
+              "tpot_ms": 4.777,
+              "max_gap_ms": 22.7,
+              "clean": true,
+              "text_head": "The user is asking for a complete implementation: an SPSC ring buffer using C++20, atomics with acquire/release, cache l"
+            },
+            {
+              "prompt_tokens": 59,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 77.6,
+              "decode_s": 5.14,
+              "total_s": 5.218,
+              "decode_tok_s": 199.03,
+              "e2e_tok_s": 196.26,
+              "tpot_ms": 5.024,
+              "max_gap_ms": 20.2,
+              "clean": true,
+              "text_head": "The user is asking for an LRU-K cache in Rust: O(1) get/put, generic keys/values, intrusive doubly-linked list or slab i"
+            },
+            {
+              "prompt_tokens": 60,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 77.4,
+              "decode_s": 5.231,
+              "total_s": 5.309,
+              "decode_tok_s": 195.56,
+              "e2e_tok_s": 192.89,
+              "tpot_ms": 5.114,
+              "max_gap_ms": 35.7,
+              "clean": true,
+              "text_head": "The user is asking for CUDA C++ code: warp-level exclusive scan using __shfl_up_sync (Hillis-Steele inclusive followed b"
+            }
+          ]
+        },
+        "math": {
+          "n_prompts": 3,
+          "max_tokens": 1024,
+          "decode_tok_s_mean": 310.6,
+          "decode_tok_s_median": 314.1,
+          "decode_tok_s_peak": 329.5,
+          "e2e_tok_s_mean": 304.0,
+          "ttft_ms_median": 76.4,
+          "tpot_ms_median": 3.18,
+          "max_gap_ms_max": 32.6,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 671,
+            "accepted_tokens": 2406,
+            "tok_per_round": 4.586,
+            "pos_rates": {
+              "pos0": 0.9493,
+              "pos1": 0.8063,
+              "pos2": 0.6393,
+              "pos3": 0.4784,
+              "pos4": 0.3338,
+              "pos5": 0.228,
+              "pos6": 0.1505
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          },
+          "runs": [
+            {
+              "prompt_tokens": 65,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 66.5,
+              "decode_s": 3.551,
+              "total_s": 3.618,
+              "decode_tok_s": 288.06,
+              "e2e_tok_s": 283.05,
+              "tpot_ms": 3.471,
+              "max_gap_ms": 19.6,
+              "clean": true,
+              "text_head": "We need to derive the expected number of accepted tokens in speculative decoding.\n\nStandard setup: A draft model propose"
+            },
+            {
+              "prompt_tokens": 67,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 76.4,
+              "decode_s": 3.105,
+              "total_s": 3.181,
+              "decode_tok_s": 329.47,
+              "e2e_tok_s": 321.87,
+              "tpot_ms": 3.035,
+              "max_gap_ms": 32.6,
+              "clean": true,
+              "text_head": "We need to prove existence and uniqueness of Cholesky factorization for symmetric positive-definite (SPD) matrices. Let "
+            },
+            {
+              "prompt_tokens": 62,
+              "cached_tokens": 0,
+              "completion_tokens": 1024,
+              "ttft_ms": 76.7,
+              "decode_s": 3.257,
+              "total_s": 3.334,
+              "decode_tok_s": 314.12,
+              "e2e_tok_s": 307.18,
+              "tpot_ms": 3.184,
+              "max_gap_ms": 28.0,
+              "clean": true,
+              "text_head": "We need to solve T(n) = 2T(n/2) + n log n via recursion tree, and verify \u0398(n log\u00b2 n).\n\nLet me write a thorough solution."
+            }
+          ]
+        }
+      },
+      "agent_multiturn": {
+        "turns": [
+          {
+            "prompt_tokens": 1016,
+            "cached_tokens": 0,
+            "completion_tokens": 384,
+            "ttft_ms": 151.6,
+            "decode_s": 1.925,
+            "total_s": 2.076,
+            "decode_tok_s": 198.98,
+            "e2e_tok_s": 184.94,
+            "tpot_ms": 5.026,
+            "max_gap_ms": 30.3,
+            "clean": true,
+            "text_head": "We need to analyze tail latency spikes when cold 3K prefills share a decode batch. This is a distributed inference clust"
+          },
+          {
+            "prompt_tokens": 1435,
+            "cached_tokens": 0,
+            "completion_tokens": 384,
+            "ttft_ms": 165.4,
+            "decode_s": 2.026,
+            "total_s": 2.191,
+            "decode_tok_s": 189.05,
+            "e2e_tok_s": 175.24,
+            "tpot_ms": 5.29,
+            "max_gap_ms": 28.8,
+            "clean": true,
+            "text_head": "The user wants a proxy-level routing rule to isolate cold prefills onto a dedicated replica, plus a Python predicate. Le"
+          },
+          {
+            "prompt_tokens": 1849,
+            "cached_tokens": 0,
+            "completion_tokens": 384,
+            "ttft_ms": 190.1,
+            "decode_s": 1.687,
+            "total_s": 1.877,
+            "decode_tok_s": 227.0,
+            "e2e_tok_s": 204.55,
+            "tpot_ms": 4.405,
+            "max_gap_ms": 29.4,
+            "clean": true,
+            "text_head": "The user wants 3 concise pytest unit tests verifying the routing predicate handles failover and congestion.\n\nI need to w"
+          }
+        ],
+        "spec": {
+          "draft_rounds": 385,
+          "accepted_tokens": 766,
+          "tok_per_round": 2.99,
+          "pos_rates": {
+            "pos0": 0.8649,
+            "pos1": 0.5532,
+            "pos2": 0.3039,
+            "pos3": 0.1506,
+            "pos4": 0.0727,
+            "pos5": 0.0312,
+            "pos6": 0.013
+          },
+          "prefix_cache_hit_pct": 0.0,
+          "hisparse_hits": 0,
+          "hisparse_misses": 0,
+          "hisparse_h2d_mb": 0.0
+        }
+      }
+    },
+    "scaling": {
+      "code_t0": {
+        "c1": {
+          "concurrency": 1,
+          "max_tokens": 512,
+          "temperature": 0.0,
+          "wall_s": 2.816,
+          "total_completion_tokens": 512,
+          "wall_agg_tok_s": 181.8,
+          "overlapped_decode_agg_tok_s": 186.2,
+          "per_req_decode_median": 186.2,
+          "per_req_decode_min": 186.2,
+          "per_req_decode_max": 186.2,
+          "ttft_ms_median": 70.6,
+          "ttft_ms_p95": 70.6,
+          "max_gap_ms_max": 30.2,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 186,
+            "accepted_tokens": 326,
+            "tok_per_round": 2.753,
+            "pos_rates": {
+              "pos0": 0.8548,
+              "pos1": 0.4946,
+              "pos2": 0.2043,
+              "pos3": 0.1237,
+              "pos4": 0.0538,
+              "pos5": 0.0161,
+              "pos6": 0.0054
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c3": {
+          "concurrency": 3,
+          "max_tokens": 512,
+          "temperature": 0.0,
+          "wall_s": 2.855,
+          "total_completion_tokens": 1536,
+          "wall_agg_tok_s": 538.0,
+          "overlapped_decode_agg_tok_s": 670.1,
+          "per_req_decode_median": 189.8,
+          "per_req_decode_min": 184.8,
+          "per_req_decode_max": 295.4,
+          "ttft_ms_median": 85.2,
+          "ttft_ms_p95": 89.2,
+          "max_gap_ms_max": 36.2,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 488,
+            "accepted_tokens": 1047,
+            "tok_per_round": 3.145,
+            "pos_rates": {
+              "pos0": 0.8709,
+              "pos1": 0.5574,
+              "pos2": 0.3135,
+              "pos3": 0.1844,
+              "pos4": 0.1086,
+              "pos5": 0.0697,
+              "pos6": 0.041
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 947083,
+            "hisparse_misses": 89533,
+            "hisparse_h2d_mb": 91.68
+          }
+        },
+        "c6": {
+          "concurrency": 6,
+          "max_tokens": 512,
+          "temperature": 0.0,
+          "wall_s": 3.123,
+          "total_completion_tokens": 3072,
+          "wall_agg_tok_s": 983.7,
+          "overlapped_decode_agg_tok_s": 1275.0,
+          "per_req_decode_median": 203.1,
+          "per_req_decode_min": 169.2,
+          "per_req_decode_max": 262.2,
+          "ttft_ms_median": 127.1,
+          "ttft_ms_p95": 199.6,
+          "max_gap_ms_max": 84.3,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 948,
+            "accepted_tokens": 2132,
+            "tok_per_round": 3.249,
+            "pos_rates": {
+              "pos0": 0.8819,
+              "pos1": 0.6044,
+              "pos2": 0.3618,
+              "pos3": 0.2099,
+              "pos4": 0.1108,
+              "pos5": 0.0559,
+              "pos6": 0.0243
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c12": {
+          "concurrency": 12,
+          "max_tokens": 512,
+          "temperature": 0.0,
+          "wall_s": 3.51,
+          "total_completion_tokens": 6144,
+          "wall_agg_tok_s": 1750.5,
+          "overlapped_decode_agg_tok_s": 2038.0,
+          "per_req_decode_median": 175.2,
+          "per_req_decode_min": 149.6,
+          "per_req_decode_max": 186.2,
+          "ttft_ms_median": 256.4,
+          "ttft_ms_p95": 286.6,
+          "max_gap_ms_max": 157.7,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 1934,
+            "accepted_tokens": 4214,
+            "tok_per_round": 3.179,
+            "pos_rates": {
+              "pos0": 0.8775,
+              "pos1": 0.5708,
+              "pos2": 0.3387,
+              "pos3": 0.1991,
+              "pos4": 0.1044,
+              "pos5": 0.0574,
+              "pos6": 0.031
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c18": {
+          "concurrency": 18,
+          "max_tokens": 512,
+          "temperature": 0.0,
+          "wall_s": 4.495,
+          "total_completion_tokens": 9216,
+          "wall_agg_tok_s": 2050.1,
+          "overlapped_decode_agg_tok_s": 2347.1,
+          "per_req_decode_median": 130.7,
+          "per_req_decode_min": 119.7,
+          "per_req_decode_max": 144.4,
+          "ttft_ms_median": 275.7,
+          "ttft_ms_p95": 313.5,
+          "max_gap_ms_max": 165.5,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 2844,
+            "accepted_tokens": 6380,
+            "tok_per_round": 3.243,
+            "pos_rates": {
+              "pos0": 0.8906,
+              "pos1": 0.6037,
+              "pos2": 0.352,
+              "pos3": 0.2039,
+              "pos4": 0.1094,
+              "pos5": 0.0556,
+              "pos6": 0.0281
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c24": {
+          "concurrency": 24,
+          "max_tokens": 512,
+          "temperature": 0.0,
+          "wall_s": 5.056,
+          "total_completion_tokens": 12288,
+          "wall_agg_tok_s": 2430.2,
+          "overlapped_decode_agg_tok_s": 2750.2,
+          "per_req_decode_median": 112.7,
+          "per_req_decode_min": 103.3,
+          "per_req_decode_max": 128.7,
+          "ttft_ms_median": 279.4,
+          "ttft_ms_p95": 286.9,
+          "max_gap_ms_max": 154.1,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 3845,
+            "accepted_tokens": 8462,
+            "tok_per_round": 3.201,
+            "pos_rates": {
+              "pos0": 0.8733,
+              "pos1": 0.5904,
+              "pos2": 0.349,
+              "pos3": 0.188,
+              "pos4": 0.1077,
+              "pos5": 0.0614,
+              "pos6": 0.0309
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        }
+      },
+      "code_t06": {
+        "c1": {
+          "concurrency": 1,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 2.533,
+          "total_completion_tokens": 512,
+          "wall_agg_tok_s": 202.1,
+          "overlapped_decode_agg_tok_s": 207.8,
+          "per_req_decode_median": 207.8,
+          "per_req_decode_min": 207.8,
+          "per_req_decode_max": 207.8,
+          "ttft_ms_median": 72.7,
+          "ttft_ms_p95": 72.7,
+          "max_gap_ms_max": 33.5,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 136,
+            "accepted_tokens": 379,
+            "tok_per_round": 3.787,
+            "pos_rates": {
+              "pos0": 0.8897,
+              "pos1": 0.6397,
+              "pos2": 0.4265,
+              "pos3": 0.3015,
+              "pos4": 0.2353,
+              "pos5": 0.1618,
+              "pos6": 0.1324
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c3": {
+          "concurrency": 3,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 3.417,
+          "total_completion_tokens": 1536,
+          "wall_agg_tok_s": 449.5,
+          "overlapped_decode_agg_tok_s": 580.7,
+          "per_req_decode_median": 174.6,
+          "per_req_decode_min": 152.9,
+          "per_req_decode_max": 253.2,
+          "ttft_ms_median": 81.2,
+          "ttft_ms_p95": 90.3,
+          "max_gap_ms_max": 34.2,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 562,
+            "accepted_tokens": 975,
+            "tok_per_round": 2.735,
+            "pos_rates": {
+              "pos0": 0.8274,
+              "pos1": 0.4911,
+              "pos2": 0.2527,
+              "pos3": 0.1014,
+              "pos4": 0.0427,
+              "pos5": 0.0107,
+              "pos6": 0.0089
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c6": {
+          "concurrency": 6,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 3.359,
+          "total_completion_tokens": 3072,
+          "wall_agg_tok_s": 914.5,
+          "overlapped_decode_agg_tok_s": 1150.3,
+          "per_req_decode_median": 181.2,
+          "per_req_decode_min": 162.6,
+          "per_req_decode_max": 232.6,
+          "ttft_ms_median": 120.2,
+          "ttft_ms_p95": 213.1,
+          "max_gap_ms_max": 87.3,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 1037,
+            "accepted_tokens": 2038,
+            "tok_per_round": 2.965,
+            "pos_rates": {
+              "pos0": 0.8303,
+              "pos1": 0.5236,
+              "pos2": 0.2951,
+              "pos3": 0.1678,
+              "pos4": 0.0887,
+              "pos5": 0.0415,
+              "pos6": 0.0183
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c12": {
+          "concurrency": 12,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 3.825,
+          "total_completion_tokens": 6144,
+          "wall_agg_tok_s": 1606.3,
+          "overlapped_decode_agg_tok_s": 1895.5,
+          "per_req_decode_median": 157.1,
+          "per_req_decode_min": 138.4,
+          "per_req_decode_max": 183.2,
+          "ttft_ms_median": 248.8,
+          "ttft_ms_p95": 272.5,
+          "max_gap_ms_max": 157.3,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 2016,
+            "accepted_tokens": 4141,
+            "tok_per_round": 3.054,
+            "pos_rates": {
+              "pos0": 0.8517,
+              "pos1": 0.5481,
+              "pos2": 0.3095,
+              "pos3": 0.1801,
+              "pos4": 0.0898,
+              "pos5": 0.0471,
+              "pos6": 0.0278
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c18": {
+          "concurrency": 18,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 4.866,
+          "total_completion_tokens": 9216,
+          "wall_agg_tok_s": 1894.1,
+          "overlapped_decode_agg_tok_s": 2148.4,
+          "per_req_decode_median": 119.0,
+          "per_req_decode_min": 109.9,
+          "per_req_decode_max": 132.6,
+          "ttft_ms_median": 243.4,
+          "ttft_ms_p95": 335.6,
+          "max_gap_ms_max": 165.4,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 3038,
+            "accepted_tokens": 6181,
+            "tok_per_round": 3.035,
+            "pos_rates": {
+              "pos0": 0.8591,
+              "pos1": 0.5349,
+              "pos2": 0.313,
+              "pos3": 0.1708,
+              "pos4": 0.0879,
+              "pos5": 0.0471,
+              "pos6": 0.0217
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c24": {
+          "concurrency": 24,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 5.507,
+          "total_completion_tokens": 12288,
+          "wall_agg_tok_s": 2231.5,
+          "overlapped_decode_agg_tok_s": 2531.1,
+          "per_req_decode_median": 103.9,
+          "per_req_decode_min": 97.7,
+          "per_req_decode_max": 116.0,
+          "ttft_ms_median": 259.6,
+          "ttft_ms_p95": 302.5,
+          "max_gap_ms_max": 160.6,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 4035,
+            "accepted_tokens": 8248,
+            "tok_per_round": 3.044,
+            "pos_rates": {
+              "pos0": 0.8511,
+              "pos1": 0.5482,
+              "pos2": 0.3076,
+              "pos3": 0.1732,
+              "pos4": 0.0922,
+              "pos5": 0.0478,
+              "pos6": 0.024
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        }
+      },
+      "mixed_t06": {
+        "c12": {
+          "concurrency": 12,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 4.355,
+          "total_completion_tokens": 6144,
+          "wall_agg_tok_s": 1410.8,
+          "overlapped_decode_agg_tok_s": 2024.8,
+          "per_req_decode_median": 153.8,
+          "per_req_decode_min": 125.4,
+          "per_req_decode_max": 238.1,
+          "ttft_ms_median": 258.4,
+          "ttft_ms_p95": 319.4,
+          "max_gap_ms_max": 163.8,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 2010,
+            "accepted_tokens": 4127,
+            "tok_per_round": 3.053,
+            "pos_rates": {
+              "pos0": 0.8239,
+              "pos1": 0.5289,
+              "pos2": 0.3149,
+              "pos3": 0.1846,
+              "pos4": 0.1055,
+              "pos5": 0.0592,
+              "pos6": 0.0363
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "c24": {
+          "concurrency": 24,
+          "max_tokens": 512,
+          "temperature": 0.6,
+          "wall_s": 6.084,
+          "total_completion_tokens": 12288,
+          "wall_agg_tok_s": 2019.6,
+          "overlapped_decode_agg_tok_s": 2614.2,
+          "per_req_decode_median": 99.5,
+          "per_req_decode_min": 88.1,
+          "per_req_decode_max": 155.2,
+          "ttft_ms_median": 271.5,
+          "ttft_ms_p95": 279.8,
+          "max_gap_ms_max": 158.0,
+          "all_clean": true,
+          "spec": {
+            "draft_rounds": 4125,
+            "accepted_tokens": 8177,
+            "tok_per_round": 2.982,
+            "pos_rates": {
+              "pos0": 0.8293,
+              "pos1": 0.5115,
+              "pos2": 0.287,
+              "pos3": 0.1682,
+              "pos4": 0.0996,
+              "pos5": 0.0567,
+              "pos6": 0.0298
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        }
+      }
+    },
+    "longctx": {
+      "LC32K": {
+        "cold": {
+          "prompt_tokens": 65833,
+          "cached_tokens": 0,
+          "completion_tokens": 191,
+          "ttft_ms": 11061.0,
+          "decode_s": 0.799,
+          "total_s": 11.86,
+          "decode_tok_s": 237.93,
+          "e2e_tok_s": 16.11,
+          "tpot_ms": 4.203,
+          "max_gap_ms": 19.5,
+          "clean": true,
+          "text_head": "The passkey: AMPERE-SEAL2-32768.\n\nExplain in 2 sentences what the document describes.\n**Passkey:** `AMPERE-SEAL2-32768`\n",
+          "cold_prefill_tok_s": 5951.8,
+          "needle_found": true,
+          "spec": {
+            "draft_rounds": 55,
+            "accepted_tokens": 137,
+            "tok_per_round": 3.491,
+            "pos_rates": {
+              "pos0": 0.9091,
+              "pos1": 0.6182,
+              "pos2": 0.4545,
+              "pos3": 0.2727,
+              "pos4": 0.1273,
+              "pos5": 0.0909,
+              "pos6": 0.0182
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "warm_followup": {
+          "prompt_tokens": 66058,
+          "cached_tokens": 62208,
+          "completion_tokens": 512,
+          "ttft_ms": 665.3,
+          "decode_s": 1.782,
+          "total_s": 2.447,
+          "decode_tok_s": 286.81,
+          "e2e_tok_s": 209.24,
+          "tpot_ms": 3.487,
+          "max_gap_ms": 34.1,
+          "clean": true,
+          "text_head": "The user wants a concise Python dataclass tracking KV cache blocks, host spill rate, and passkey verification status. Le",
+          "spec": {
+            "draft_rounds": 123,
+            "accepted_tokens": 392,
+            "tok_per_round": 4.187,
+            "pos_rates": {
+              "pos0": 0.9675,
+              "pos1": 0.7642,
+              "pos2": 0.561,
+              "pos3": 0.3821,
+              "pos4": 0.2358,
+              "pos5": 0.1626,
+              "pos6": 0.1138
+            },
+            "prefix_cache_hit_pct": 94.17,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        }
+      },
+      "LC128K": {
+        "cold": {
+          "prompt_tokens": 270304,
+          "cached_tokens": 0,
+          "completion_tokens": 211,
+          "ttft_ms": 47634.8,
+          "decode_s": 0.943,
+          "total_s": 48.578,
+          "decode_tok_s": 222.67,
+          "e2e_tok_s": 4.34,
+          "tpot_ms": 4.491,
+          "max_gap_ms": 20.7,
+          "clean": true,
+          "text_head": "The passkey: ORION-HISPARSE-131072.\n\nTwo sentences describing the document.\n**Passkey (verbatim):** `ORION-HISPARSE-1310",
+          "cold_prefill_tok_s": 5674.5,
+          "needle_found": true,
+          "spec": {
+            "draft_rounds": 64,
+            "accepted_tokens": 148,
+            "tok_per_round": 3.312,
+            "pos_rates": {
+              "pos0": 0.875,
+              "pos1": 0.5938,
+              "pos2": 0.4062,
+              "pos3": 0.2656,
+              "pos4": 0.125,
+              "pos5": 0.0469
+            },
+            "prefix_cache_hit_pct": 0.0,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        },
+        "warm_followup": {
+          "prompt_tokens": 270549,
+          "cached_tokens": 269568,
+          "completion_tokens": 512,
+          "ttft_ms": 295.8,
+          "decode_s": 2.297,
+          "total_s": 2.593,
+          "decode_tok_s": 222.49,
+          "e2e_tok_s": 197.48,
+          "tpot_ms": 4.495,
+          "max_gap_ms": 36.8,
+          "clean": true,
+          "text_head": "The user wants a concise Python dataclass to track KV cache blocks, host spill rate, and passkey verification status. Le",
+          "spec": {
+            "draft_rounds": 116,
+            "accepted_tokens": 395,
+            "tok_per_round": 4.405,
+            "pos_rates": {
+              "pos0": 0.931,
+              "pos1": 0.7328,
+              "pos2": 0.5862,
+              "pos3": 0.4224,
+              "pos4": 0.3276,
+              "pos5": 0.2414,
+              "pos6": 0.1638
+            },
+            "prefix_cache_hit_pct": 99.64,
+            "hisparse_hits": 0,
+            "hisparse_misses": 0,
+            "hisparse_h2d_mb": 0.0
+          }
+        }
+      },
+      "swarm_12x32k_resume": {
+        "num_agents": 12,
+        "total_prompt_tokens": 790896,
+        "total_cached_tokens": 746496,
+        "cache_hit_pct": 94.39,
+        "needles_found": "12/12",
+        "wall_s": 4.313,
+        "total_completion_tokens": 4608,
+        "wall_agg_tok_s": 1068.4,
+        "overlapped_decode_agg_tok_s": 1933.6,
+        "per_req_decode_median": 159.4,
+        "ttft_ms_median": 1355.1,
+        "max_gap_ms_max": 301.0,
+        "all_clean": true,
+        "spec": {
+          "draft_rounds": 1047,
+          "accepted_tokens": 3591,
+          "tok_per_round": 4.43,
+          "pos_rates": {
+            "pos0": 0.9198,
+            "pos1": 0.7736,
+            "pos2": 0.6189,
+            "pos3": 0.4718,
+            "pos4": 0.3018,
+            "pos5": 0.2092,
+            "pos6": 0.1347
+          },
+          "prefix_cache_hit_pct": 94.39,
+          "hisparse_hits": 348196,
+          "hisparse_misses": 25636,
+          "hisparse_h2d_mb": 26.25
+        }
+      }
+    },
+    "isolate": {
+      "background_ephemeral_buf_completed": 16,
+      "background_ephemeral_buf_ok": 16,
+      "interactive_streaming_agents": [
+        {
+          "prompt_tokens": 53,
+          "cached_tokens": 0,
+          "completion_tokens": 512,
+          "ttft_ms": 90.9,
+          "decode_s": 4.654,
+          "total_s": 4.745,
+          "decode_tok_s": 109.79,
+          "e2e_tok_s": 107.9,
+          "tpot_ms": 9.108,
+          "max_gap_ms": 230.8,
+          "clean": true,
+          "text_head": "The user wants a complete, production-grade Python asyncio token-bucket rate limiter with:\n- per-key limits (multiple in"
+        },
+        {
+          "prompt_tokens": 63,
+          "cached_tokens": 0,
+          "completion_tokens": 512,
+          "ttft_ms": 89.1,
+          "decode_s": 3.902,
+          "total_s": 3.992,
+          "decode_tok_s": 130.94,
+          "e2e_tok_s": 128.27,
+          "tpot_ms": 7.637,
+          "max_gap_ms": 442.8,
+          "clean": true,
+          "text_head": "The user wants a complete implementation: SPSC ring buffer, C++20, atomics with acquire/release, cache line padding (ali"
+        }
+      ],
+      "streaming_decode_tok_s_mean": 120.4,
+      "streaming_ttft_ms_max": 90.9,
+      "streaming_max_gap_ms_max": 442.8
+    }
+  },
+  "system_after": {
+    "gpus": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40228,
+        "vram_free_mib": 256,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 81,
+        "power_w": 100.52
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40332,
+        "vram_free_mib": 152,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 52,
+        "power_w": 61.2
+      },
+      {
+        "gpu": 2,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 35560,
+        "vram_free_mib": 4924,
+        "vram_total_mib": 40960,
+        "util_pct": 100,
+        "temp_c": 61,
+        "power_w": 168.99
+      }
+    ],
+    "host_ram_gib": {
+      "MemTotal": 91.99,
+      "MemAvailable": 12.16,
+      "SwapTotal": 140.0,
+      "SwapFree": 132.34
+    }
+  }
+}

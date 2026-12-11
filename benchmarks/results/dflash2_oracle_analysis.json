@@ -1,0 +1,143 @@
+{
+  "stock_greedy": {
+    "mean_accepted_draft": 2.8457,
+    "mean_tokens_per_round": 3.8457,
+    "accept_pct": 40.65,
+    "per_pos_pct": [
+      78.0,
+      61.7,
+      47.7,
+      35.7,
+      26.9,
+      19.7,
+      14.9
+    ]
+  },
+  "bellman_T0.5": {
+    "mean_accepted_draft": 2.8486,
+    "mean_tokens_per_round": 3.8486,
+    "accept_pct": 40.69,
+    "per_pos_pct": [
+      78.0,
+      62.3,
+      48.3,
+      35.7,
+      26.3,
+      19.4,
+      14.9
+    ]
+  },
+  "bellman_T0.75": {
+    "mean_accepted_draft": 2.8743,
+    "mean_tokens_per_round": 3.8743,
+    "accept_pct": 41.06,
+    "per_pos_pct": [
+      78.3,
+      62.6,
+      48.6,
+      35.7,
+      26.9,
+      20.0,
+      15.4
+    ]
+  },
+  "bellman_T1.0": {
+    "mean_accepted_draft": 2.8971,
+    "mean_tokens_per_round": 3.8971,
+    "accept_pct": 41.39,
+    "per_pos_pct": [
+      77.7,
+      63.1,
+      49.4,
+      36.0,
+      27.1,
+      20.6,
+      15.7
+    ]
+  },
+  "bellman_T1.5": {
+    "mean_accepted_draft": 2.92,
+    "mean_tokens_per_round": 3.92,
+    "accept_pct": 41.71,
+    "per_pos_pct": [
+      77.1,
+      63.4,
+      50.0,
+      36.3,
+      28.0,
+      21.1,
+      16.0
+    ]
+  },
+  "bellman_T2.0": {
+    "mean_accepted_draft": 2.8886,
+    "mean_tokens_per_round": 3.8886,
+    "accept_pct": 41.27,
+    "per_pos_pct": [
+      76.9,
+      62.9,
+      49.7,
+      35.7,
+      27.4,
+      20.6,
+      15.7
+    ]
+  },
+  "viterbi_T1.0": {
+    "mean_accepted_draft": 2.9057,
+    "mean_tokens_per_round": 3.9057,
+    "accept_pct": 41.51,
+    "per_pos_pct": [
+      77.1,
+      63.4,
+      50.0,
+      37.1,
+      27.4,
+      20.3,
+      15.1
+    ]
+  },
+  "tree_2branch_T1.0": {
+    "mean_accepted_draft": 3.22,
+    "mean_tokens_per_round": 4.22,
+    "accept_pct": 46.0,
+    "per_pos_pct": [
+      84.6,
+      69.4,
+      56.6,
+      40.9,
+      31.1,
+      22.3,
+      17.1
+    ]
+  },
+  "tree_4branch_T1.0": {
+    "mean_accepted_draft": 3.5686,
+    "mean_tokens_per_round": 4.5686,
+    "accept_pct": 50.98,
+    "per_pos_pct": [
+      91.1,
+      74.9,
+      61.4,
+      46.0,
+      35.7,
+      26.6,
+      21.1
+    ]
+  },
+  "top16_oracle": {
+    "mean_accepted_draft": 4.9829,
+    "mean_tokens_per_round": 5.9829,
+    "accept_pct": 71.18,
+    "per_pos_pct": [
+      97.4,
+      91.7,
+      82.9,
+      73.4,
+      61.4,
+      49.7,
+      41.7
+    ],
+    "pos0_top16_recall_pct": 97.43
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "label": "A_base_98k",
+  "results": [
+    {
+      "name": "c1_t0",
+      "c": 1,
+      "temp": 0.0,
+      "toks": 384,
+      "wall_s": 1.378,
+      "agg_e2e_tok_s": 278.6,
+      "agg_dec_tok_s": 290.3,
+      "med_req_dec_tok_s": 290.5,
+      "tok_per_round": 2.924,
+      "acc_pct": 27.5,
+      "pos0": 0.679,
+      "pos1": 0.427,
+      "pos2": 0.267
+    },
+    {
+      "name": "c1_t06",
+      "c": 1,
+      "temp": 0.6,
+      "toks": 384,
+      "wall_s": 1.684,
+      "agg_e2e_tok_s": 228.0,
+      "agg_dec_tok_s": 235.7,
+      "med_req_dec_tok_s": 235.8,
+      "tok_per_round": 2.415,
+      "acc_pct": 20.2,
+      "pos0": 0.597,
+      "pos1": 0.396,
+      "pos2": 0.189
+    },
+    {
+      "name": "c4_t0",
+      "c": 4,
+      "temp": 0.0,
+      "toks": 1024,
+      "wall_s": 3.596,
+      "agg_e2e_tok_s": 284.7,
+      "agg_dec_tok_s": 292.3,
+      "med_req_dec_tok_s": 142.4,
+      "tok_per_round": 2.495,
+      "acc_pct": 21.4,
+      "pos0": 0.593,
+      "pos1": 0.359,
+      "pos2": 0.22
+    },
+    {
+      "name": "c4_t06",
+      "c": 4,
+      "temp": 0.6,
+      "toks": 1024,
+      "wall_s": 2.059,
+      "agg_e2e_tok_s": 497.4,
+      "agg_dec_tok_s": 518.2,
+      "med_req_dec_tok_s": 151.7,
+      "tok_per_round": 2.831,
+      "acc_pct": 26.2,
+      "pos0": 0.684,
+      "pos1": 0.457,
+      "pos2": 0.294
+    },
+    {
+      "name": "c8_t0",
+      "c": 8,
+      "temp": 0.0,
+      "toks": 2048,
+      "wall_s": 2.824,
+      "agg_e2e_tok_s": 725.3,
+      "agg_dec_tok_s": 748.1,
+      "med_req_dec_tok_s": 114.2,
+      "tok_per_round": 2.851,
+      "acc_pct": 26.4,
+      "pos0": 0.674,
+      "pos1": 0.435,
+      "pos2": 0.279
+    },
+    {
+      "name": "c8_t06",
+      "c": 8,
+      "temp": 0.6,
+      "toks": 2048,
+      "wall_s": 3.132,
+      "agg_e2e_tok_s": 654.0,
+      "agg_dec_tok_s": 673.3,
+      "med_req_dec_tok_s": 92.9,
+      "tok_per_round": 2.571,
+      "acc_pct": 22.4,
+      "pos0": 0.636,
+      "pos1": 0.372,
+      "pos2": 0.226
+    }
+  ],
+  "parity_texts": [
+    "The user wants: (1) a lock-free ring buffer in Python, (2) a red-black tree with delete, (3) time complexity explanation step by step.\n\nLet me write clean, correct code.\n\n**Lock-free ring buffer**: In Python, the GIL makes single-word operations atomic-ish, but the cleanest \"lock-free\" approach is a single-producer/single-consumer (SPSC) ring buffer using monotonic head/tail indices with `acquire/release` semantics via `Event` or just relying on CPython's atomic index loads/stores. A robust approach: use `threading.Event` for blocking but no locks \u2014 actually a truly lock-free SPSC ring buffer: producer owns `head`, consumer owns `tail`, each only writes its own index and reads the other's. That's lock-free (wait-free actually) because each side makes progress without coordination.\n\nLet me write it with explicit memory-ordering emulation notes. In CPython, `list` index assignment and read are atomic under the GIL, and `x = self.head` is an atomic load. So SPSC is safe.\n\nI'll implement:\n- Power-of-two capacity, mask indexing.\n- `push(item)` -> bool (",
+    "The user wants: (1) mathematical derivation of FlashAttention-2's online softmax tiling, (2) a Triton kernel skeleton with comments. Concise expert systems engineer persona, session 101. Let me be rigorous but tight.\n\nKey math:\n- Softmax over blocks: standard online softmax recurrence (Milakov & Gimelshein), plus FlashAttention-2's key change: rescale the *output accumulator* only once at the end (defer the division by l_i), and avoid rescaling O by moving the 1/l_i normalization to the epilogue. FA-1 rescaled O each block; FA-2 rescales only the accumulator m/l statistics and defers normalization, reducing non-matmul FLOPs.\n\nDerivation:\n\nGlobal softmax: for row i,\no_i = \u03a3_j exp(s_ij - m_i) v_j / \u03a3_j exp(s_ij - m_i), m_i = max_j s_ij.\n\nBlock decomposition over j into blocks B_1..B_T. Define for prefix up to block t:\nm^(t) = max_{j \u2264 t} s_ij\nl^(t) = \u03a3_{j\u2264t} exp(s_ij - m^(t))",
+    "The user asks about a subtle CUDA race condition in a warp-level reduction kernel when blockDim.x is not a power of two. Session 102 \u2014 implies prior context but we don't have it. Let me give a solid, concise expert answer.\n\nKey issues:\n1. Warp-level reduction with `__shfl_down_sync` requires full-warp participation and consistent mask. If blockDim.x is not a multiple of 32, the last warp is partially active. Using `__shfl_down_sync(0xffffffff, ...)` with inactive lanes \u2192 undefined behavior / garbage (on pre-Volta, `__shfl_down_sync` with mask including inactive lanes is UB; on Volta+ it's fine as long as mask matches converged lanes... actually the rule: all threads named in mask must execute the same instruction with the same mask; lanes in mask that don't execute \u2192 undefined). So the classic bug: using `0xffffffff` mask when only e.g. 20 lanes are active \u2192 the shuffle reads from lanes that never executed the shuffle \u2192 undefined values, and worse, the reduction result depends on stale register contents.\n\n2. The classic \"subtle race\": the shared-memory partial-sum array indexed by `warpId` and then"
+  ]
+}
