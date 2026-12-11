@@ -66,7 +66,7 @@ def make_scaling_svg() -> None:
         lines.append(f'<text x="{xx:.1f}" y="{H-MB+20}" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">c={c}</text>')
 
     # Axis titles
-    lines.append(f'<text x="20" y="{MT + PH/2}" fill="#58a6ff" font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(-90 20 {MT + PH/2})">Aggregate Throughput (tok/s)</text>')
+    lines.append(f'<text x="20" y="{MT + PH/2}" fill="#58a6ff" font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(-90 20 {MT + PH/2})">Output rate (tok/s)</text>')
     lines.append(f'<text x="{W-18}" y="{MT + PH/2}" fill="#d2a8ff" font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(90 {W-18} {MT + PH/2})">Per-Agent Median Decode (tok/s)</text>')
 
     # Series
@@ -89,9 +89,9 @@ def make_scaling_svg() -> None:
     # Legend
     ly = H - 16
     legend = [
-        (ML + 10, "#58a6ff", "Overlapped Decode Agg (t=0.0)"),
+        (ML + 10, "#58a6ff", "Sum of request rates (t=0.0)"),
         (ML + 220, "#3fb950", "Wall-Clock Agg (t=0.0)"),
-        (ML + 385, "#f0883e", "Overlapped Decode Agg (t=0.6)"),
+        (ML + 385, "#f0883e", "Sum of request rates (t=0.6)"),
         (ML + 585, "#d2a8ff", "Per-Req Median (right)"),
     ]
     for lx, col, lbl in legend:

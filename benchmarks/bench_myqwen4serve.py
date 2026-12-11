@@ -174,7 +174,7 @@ def stream_chat(
     usage: dict[str, Any] = {}
     chunks_text: list[str] = []
     chunks_reason: list[str] = []
-    sse_events = 0
+    stream_finished = False
 
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         for raw_line in resp:
@@ -183,9 +183,12 @@ def stream_chat(
                 continue
             data_str = line[6:]
             if data_str == "[DONE]":
+                stream_finished = True
                 break
             now = time.perf_counter()
             obj = json.loads(data_str)
+            if "error" in obj:
+                raise RuntimeError("Backend reported an SSE error")
             if obj.get("usage"):
                 usage = obj["usage"]
             choices = obj.get("choices") or []
@@ -194,7 +197,6 @@ def stream_chat(
                 c = delta.get("content") or ""
                 r = delta.get("reasoning") or delta.get("reasoning_content") or ""
                 if c or r:
-                    sse_events += 1
                     if t_first is None:
                         t_first = now
                     elif t_prev is not None:
@@ -207,11 +209,11 @@ def stream_chat(
                     if r:
                         chunks_reason.append(r)
     t_end = time.perf_counter()
-    if t_first is None:
-        t_first = t_end
+    if not stream_finished or t_first is None or not usage.get("completion_tokens"):
+        raise RuntimeError("Incomplete SSE stream or missing token usage")
 
     prompt_tok = int(usage.get("prompt_tokens", 0))
-    comp_tok = int(usage.get("completion_tokens", sse_events))
+    comp_tok = int(usage["completion_tokens"])
     cached_tok = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0)
     ttft_s = max(t_first - t_start, 1e-6)
     dec_s = max(t_end - t_first, 1e-6)
@@ -343,7 +345,7 @@ def bench_concurrency_scaling() -> dict[str, Any]:
             dec_rates = [r["decode_tok_s"] for r in results]
             ttfbs = sorted(r["ttft_ms"] for r in results)
             gaps = [r["max_gap_ms"] for r in results]
-            # True overlapped decode aggregate: sum of per-request decode rates (and strict wall-clock tok/s)
+            # The historical JSON key stores a sum of rates over different intervals.
             sum_dec = sum(dec_rates)
             wall_agg = tot_comp / wall
             p95_ttft = ttfbs[min(len(ttfbs) - 1, int(0.95 * len(ttfbs)))]
