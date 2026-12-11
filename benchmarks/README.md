@@ -8,27 +8,42 @@ The repeated DP3 coding run used Qwen4-35B-A3B, DFlash2 with tree verification e
 
 [Seppia](https://github.com/sfumato-ai/seppia#benchmarks) separates in-process measurements from HTTP SSE results and publishes workloads, setup, and raw results. We follow that reporting structure. The sweeps here use the repository's own prompts, hardware and weights. A direct comparison would require a shared prompt suite, transport, model weights, cache conditions and hardware.
 
+The replayed DP3 profile used these settings on each replica.
+
+| Serving parameter | Value |
+|---|---|
+| Tensor parallel size | 1 |
+| Context limit | 1,048,576 tokens |
+| KV block size | 2,304 tokens |
+| Scheduling | 8 sequences and 2,048 batched tokens per replica |
+| GPU KV budget | 7 GiB per replica, GPU utilization target 0.97 |
+| Host KV | Seal2/HiSparse, 12.4 GiB per replica |
+| Precision | BF16 activations, FP8 main KV and QSA indexer, BF16 draft KV |
+| Speculation | DFlash2, 7 draft tokens, tree mode on, internal tree temperature 1.5, block rejection sampling |
+| Graph mode | `FULL_AND_PIECEWISE` |
+
+For the full coding grid and the matched 24-client cache test, set `--clients 1,3,6,12,18,24 --output-cap 512` with `--temperature 0` or `0.6`. For the cache comparison use `--clients 24 --output-cap 384 --temperature 0` with `--long-prefix` for cold and `--warm-prefix` for warm.
+
 ## Metrics
 
 | Metric | Definition |
 |---|---|
 | Wall output tok/s | API-reported completion tokens across a wave divided by wall time from launch to last stream close. Includes TTFT and the slowest requests. |
-| Per-request decode tok/s | Completion tokens minus the first token, divided by time from the first visible content or reasoning event to stream close. |
 | TTFT | Client request start to first visible content or reasoning event. |
 | Prefix hit | Cached input tokens reported by the API. Host activity is a separate HiSparse counter. |
 | Passkey retrieval | Fixture's exact string check. It measures retrieval on that prompt. |
 
-Some historical receipts use the field `overlapped_decode_agg_tok_s` for the sum of individual request rates. Each request has its own time interval, so the sum does not measure throughput over a common clock.
+The performance tables use wall output tok/s throughout. Raw receipts retain decode-window diagnostics and per-request rates.
 
 ## DP3 cold coding waves
 
 Three runs at each concurrency, measured directly against the replicas using HTTP SSE. Requests were assigned round-robin with the starting replica rotated across repeats. At one client, each repeat used the first coding prompt on a different replica. Temperature was 0, prompts had 79–91 input tokens, all submitted requests returned 512 output tokens, and all reported zero cached input tokens. One untimed warmup request ran on each replica before measurement.
 
-| Clients | Wall output tok/s, median | Range across 3 waves | Per-request decode tok/s¹ | TTFT¹ |
-|---:|---:|---:|---:|---:|
-| 1 | 215.8 | 187.1–286.6 | 222.1 | 70.7 ms |
-| 12 | 1,685.5 | 1,567.3–1,693.3 | 159.9 | 217.7 ms |
-| 24 | 2,366.2 | 2,308.0–2,385.6 | 113.3 | 256.7 ms |
+| Clients | Wall output tok/s, median | Range across 3 waves | TTFT¹ |
+|---:|---:|---:|---:|
+| 1 | 215.8 | 187.1–286.6 | 70.7 ms |
+| 12 | 1,685.5 | 1,567.3–1,693.3 | 217.7 ms |
+| 24 | 2,366.2 | 2,308.0–2,385.6 | 256.7 ms |
 
 ¹ Median of the three per-wave medians.
 
@@ -68,43 +83,33 @@ A 4.7K pilot reported zero prefix hits after priming. The retained warm waves us
 
 [Cold receipt](results/dp3-code-long-cold24.json) · [Warm receipt](results/dp3-code-long-warm24.json)
 
-## Single-client prompt suites
+## DP3 raw systems burst
 
-Historical DP3 run on one replica over HTTP SSE. Each suite used different prompts. These rows report the mean across prompts and the fastest individual request.
+The archived peak was **3,096 wall output tok/s** in one 24-client wave. The Antigravity log records temperature 0, an explicit open `<think>` block, a 384-token cap, EOS ignored, unique cache salts, and round-robin dispatch to three TP1 replicas. The archived summary lacks per-request usage. The prompt text is preserved as `BURST_PROMPT` in the runner.
 
-| Suite | Temperature | Prompts | Output cap | Mean decode tok/s | Fastest decode tok/s | Median TTFT |
-|---|---:|---:|---:|---:|---:|---:|
-| Short | 0.0 | 4 | 512 | 154.6 | 164.2 | 75.4 ms |
-| Short | 0.6 | 4 | 512 | 171.4 | 184.6 | 74.1 ms |
-| Code | 0.0 | 4 | 1,024 | 216.4 | 251.8 | 73.5 ms |
-| Code | 0.6 | 4 | 1,024 | 198.7 | 209.3 | 77.5 ms |
-| Math | 0.0 | 3 | 1,024 | 263.1 | 278.8 | 85.3 ms |
-| Math | 0.6 | 3 | 1,024 | 310.6 | 329.5 | 76.4 ms |
+On the current DP3 build the replay produced **2,586.7**, **2,642.6**, and **2,509.6 wall output tok/s**. Each of the 72 requests reported **70 input tokens, 0 cached tokens, and 384 output tokens**. The replay did not reproduce the archived peak.
 
-[Single-client receipt](results/myqwen4serve-dp3-metrics.json)
+```bash
+python3 benchmarks/bench_dp3_repeat.py --clients 24 --temperature 0 --output-cap 384 --burst-prompt --out dp3-burst-repeat.json
+```
+
+[Replay receipt](results/dp3-burst-repeat.json) · [Archived peak](results/dp3-3gpu-superopt-bench.json)
 
 ## Single-client tree prompt repeats
 
-The archived paired single-client wave at temperature 0.6 delivered **319.3 wall output tok/s** with tree verification and **228.0 tok/s** with linear DFlash2. Its tree decode-window rate was **335.2 tok/s**.
+The archived paired single-client wave at temperature 0.6 delivered **319.3 wall output tok/s** with tree verification and **228.0 tok/s** with linear DFlash2.
 
-A fresh pass reused the first tree-ablation user question with the repeat harness's request header in the message, rotated through the three TP1 replicas, and held temperature at 0.6 and the output cap at 384. All three requests delivered 384 tokens with zero cached tokens. Wall output was **132.4, 147.5, and 321.8 tok/s** (sorted, median **147.5**). The fresh pass only exercised the tree-enabled deployment.
+A fresh pass reused the first tree-ablation user question with the repeat harness's request header in the message, rotated through the three TP1 replicas, and held temperature at 0.6 and the output cap at 384. Thinking was enabled explicitly. Each request used 73 input tokens and delivered 384 output tokens with zero cached tokens. Wall output was **132.4, 147.5, and 321.8 tok/s** (sorted, median **147.5**). The fresh pass only exercised the tree-enabled deployment.
+
+```bash
+python3 benchmarks/bench_dp3_repeat.py --clients 1 --temperature 0.6 --output-cap 384 --tree-prompt --out dp3-tree-prompt-t06.json
+```
 
 [Fresh receipt](results/dp3-tree-prompt-t06.json) · [Archived paired tree arm](results/tree-ab-B_tree_N7_cg_exact.json) · [Archived linear arm](results/tree-ab-A_base_98k.json)
 
-## Single-client long-context follow-ups
-
-| Configuration | Input tokens | Cached tokens | Follow-up TTFT | Follow-up decode tok/s | Cold passkey check |
-|---|---:|---:|---:|---:|---|
-| DP3 | 66,058 | 62,208 | 665 ms | 286.8 | Passed |
-| DP3 | 270,549 | 269,568 | 296 ms | 222.5 | Passed |
-| Seal2 host spill, FP8 QSA indexer | 260,025 | 248,832 | 2.908 s | 281.7 | Passed |
-| TP2 | 122,960 | 117,504 | 701–714 ms | 364.9–376.4 | — |
-
-[DP3 long-context receipt](results/myqwen4serve-dp3-metrics.json) · [Host-spill receipt](results/seal2-sm80fp8idx-b2048-260k-needle-fullcg.json) · [TP2 timing extract](results/tp2-warm-123k-summary.json)
-
 ## Cached contexts and retrieval
 
-The 66K wave and the 1M waves came from different runs. The 1M receipt used eight agents on TP2 and four on TP1. Priming took 914.65 s and finished before the timed waves.
+The 66K wave and the 1M waves came from different runs. The 1M receipt used eight agents on TP2 and four on TP1. Priming took 914.65 s and finished before the timed waves. The 1M waves sent exactly 1,000,012 and 1,000,008 input tokens per request at temperature 0, with a closed thinking block in the raw prompt and EOS ignored.
 
 | Configuration | Cached workload | Output tokens / request | Wall output tok/s | Median TTFT | Prefix hits | Passkeys found |
 |---|---|---:|---:|---:|---|---:|

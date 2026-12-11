@@ -4,17 +4,18 @@ Qwen4-35B-A3B serving on NVIDIA Ampere SM80 with vLLM, DFlash2 tree verification
 
 ## Measured highlights
 
-| Workload | Measured result | Setup |
-|---|---:|---|
-| Single-client tree verification | **321.8 output tok/s** peak | One CMP 170HX, temperature 0.6, 384 output tokens. Three fresh runs ranged from 132.4 to 321.8 tok/s. The archived paired run measured **319.3** with tree and **228.0** with linear DFlash2. [Fresh runs](benchmarks/results/dp3-tree-prompt-t06.json) · [Paired tree receipt](benchmarks/results/tree-ab-B_tree_N7_cg_exact.json) |
-| Single-client math | **329.5 decode tok/s** peak | One CMP 170HX, temperature 0.6. Mean across three prompts was 310.6 tok/s. [Math receipt](benchmarks/results/myqwen4serve-dp3-metrics.json) |
-| Single-client warm long context | **376.4 decode tok/s** peak | Two CMP 170HX GPUs in TP2, 122,960 input tokens with 117,504 cached. The two runs reached 364.9 and 376.4 tok/s. [TP2 receipt](benchmarks/results/tp2-warm-123k-summary.json) |
-| 24 concurrent cold coding requests | **2,366 aggregate tok/s** median | Three CMP 170HX GPUs in DP3. Three waves ranged from 2,308 to 2,386 tok/s. [Repeat receipt](benchmarks/results/dp3-code-repeat.json) |
-| 24 concurrent coding requests, cached 13.8K inputs | **1,891 aggregate tok/s** median | DP3, 384 output tokens per request. All 72 warm responses reused 13,824 tokens each across three waves. The matched cold median was 447 tok/s. [Paired cache benchmark](benchmarks/README.md#dp3-24-client-cache-comparison) |
-| 24 concurrent requests, archived burst | **3,096 aggregate tok/s** observed | DP3, temperature 0, one 2.977 s wave. The archive has summary metrics and lacks per-request cache counts. [Burst receipt](benchmarks/results/dp3-3gpu-superopt-bench.json) |
-| 12 cached histories of about 1M tokens each | **107 and 246 aggregate tok/s** | Hybrid DP2, 256 and 512 output tokens per request. All 12 reused 999,936 tokens in each wave. Exact passkeys were found in 7/12 and 1/12 replies. [1M receipt](benchmarks/results/swarm-3gpu-full-12x1m.json) |
+All rates below use **completion tokens ÷ elapsed wall time**, from request or wave launch to the last stream close. The input column shows actual tokens per request. The DP3 serving limit is **1,048,576 tokens per request**.
 
-Wall-clock output rates include prefill, queueing, and the slowest stream. Decode rates start at the first visible output event. The **222.1 tok/s** single-client coding median comes from a different, greedy workload and has its own row in the [benchmark guide](benchmarks/README.md).
+| DP3 workload | Clients | Input / output tokens per request | Sampling and cache | Wall output tok/s |
+|---|---:|---:|---|---:|
+| Tree-verifier systems prompt | 1 | 73 / 384 | Temp 0.6, thinking on, 0 cached tokens | **321.8 peak** · 147.5 median over 3 runs |
+| Raw systems prompt burst | 24 | 70 / 384 | Temp 0, open `<think>` prompt, EOS ignored, 0 cached tokens | **2,642.6 peak** · 2,586.7 median over 3 waves |
+| Short coding | 24 | 80–91 / 512 | Temp 0, thinking on, 0 cached tokens | **2,373.9 median** over 3 waves |
+| Long-input coding | 24 | 13,830–13,841 / 384 | Temp 0, thinking on, 13,824 cached tokens per request | **1,890.9 median** over 3 waves · 447.4 cold |
+
+The paired tree ablation recorded **319.3 tok/s** with tree verification and **228.0 tok/s** with linear DFlash2 at one client, temperature 0.6, thinking on, and 384 output tokens. The earlier raw systems burst recorded **3,096 tok/s** at 24 clients with the same request parameters as the burst row above. That archive lacks per-request token and cache counts. The three fresh waves ranged from **2,509.6 to 2,642.6 tok/s**.
+
+Hybrid DP2 also served twelve cached histories of about one million input tokens each. Both waves reused 999,936 tokens per request. At temperature 0 with the thinking block closed in the raw prompt, the 256- and 512-output-token waves delivered **106.86** and **245.63 wall output tok/s**, with exact passkey retrieval of **7/12** and **1/12**. [Benchmark settings, reproduction commands, and receipts](benchmarks/README.md)
 
 ## How it works
 

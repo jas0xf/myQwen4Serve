@@ -151,6 +151,9 @@ def stream_chat(
     extra_headers: dict[str, str] | None = None,
     timeout: int = 300,
     thinking: bool | None = None,
+    raw_prompt: str | None = None,
+    cache_salt: str | None = None,
+    seed: int | None = None,
 ) -> dict[str, Any]:
     payload = {
         "model": MODEL,
@@ -160,13 +163,22 @@ def stream_chat(
         "stream": True,
         "stream_options": {"include_usage": True},
     }
-    if thinking is not None:
+    endpoint = "/v1/chat/completions"
+    if raw_prompt is not None:
+        endpoint = "/v1/completions"
+        del payload["messages"]
+        payload.update(prompt=raw_prompt, ignore_eos=True)
+    elif thinking is not None:
         payload["chat_template_kwargs"] = {"enable_thinking": thinking}
+    if cache_salt is not None:
+        payload["cache_salt"] = cache_salt
+    if seed is not None:
+        payload["seed"] = seed
     headers = {"Content-Type": "application/json"}
     if extra_headers:
         headers.update(extra_headers)
     req = urllib.request.Request(
-        f"{base_url.rstrip('/')}/v1/chat/completions",
+        f"{base_url.rstrip('/')}{endpoint}",
         data=json.dumps(payload).encode("utf-8"),
         headers=headers,
     )
@@ -197,7 +209,7 @@ def stream_chat(
             choices = obj.get("choices") or []
             if choices:
                 delta = choices[0].get("delta") or {}
-                c = delta.get("content") or ""
+                c = delta.get("content") or choices[0].get("text") or ""
                 r = delta.get("reasoning") or delta.get("reasoning_content") or ""
                 if c or r:
                     if t_first is None:
