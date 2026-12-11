@@ -1,6 +1,7 @@
 """Repeat the DP3 coding workload and capture per-request timing and token usage."""
 
 import argparse
+import ast
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
@@ -16,9 +17,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--clients", default="1,12,24")
+    parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument("--output-cap", type=int, default=512)
+    parser.add_argument("--tree-prompt", action="store_true")
+    parser.add_argument("--warm-prefix", action="store_true")
+    parser.add_argument("--long-prefix", action="store_true")
     args = parser.parse_args()
-    if args.repeats < 1 or len(set(BACKEND_PORTS)) != 3:
-        parser.error("Require at least one repeat and three unique backend ports")
+    clients = [int(value) for value in args.clients.split(",")]
+    if args.repeats < 1 or args.output_cap < 1 or len(set(BACKEND_PORTS)) != 3 or not all(1 <= c <= 24 for c in clients):
+        parser.error("Require positive repeats and output cap, three backend ports, and 1–24 clients")
+    prompts = CODE_PROMPTS
+    if args.tree_prompt:
+        source = Path(__file__).with_name("bench_tree_ab.py").read_text()
+        prompts = next(
+            ast.literal_eval(node.value)
+            for node in ast.parse(source).body
+            if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "PROMPTS" for target in node.targets
+            )
+        )[:1]
 
     urls = [f"http://127.0.0.1:{port}" for port in BACKEND_PORTS]
     run_id = uuid4().hex[:12]
@@ -27,29 +45,42 @@ def main():
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "model": MODEL,
         "topology": "DP3 (3x TP1), direct round-robin",
-        "temperature": 0,
-        "max_output_tokens": 512,
-        "prompt_suite": "CODE_PROMPTS in bench_myqwen4serve.py",
+        "temperature": args.temperature,
+        "max_output_tokens": args.output_cap,
+        "prompt_suite": "First PROMPTS entry in bench_tree_ab.py" if args.tree_prompt else "CODE_PROMPTS in bench_myqwen4serve.py",
+        "prefix_mode": "warm" if args.warm_prefix else "cold",
+        "long_prefix": args.long_prefix or args.warm_prefix,
+        "thinking": True,
         "system_before": gpu_and_ram_snapshot(),
         "waves": [],
     }
     for url in urls:
         stream_chat(url, [{"role": "user", "content": CODE_PROMPTS[0]}], 32)
     for repeat in range(args.repeats):
-        for concurrency in (1, 12, 24):
+        for concurrency in clients:
+            def messages(index):
+                prompt = prompts[index % len(prompts)]
+                prefix = f"[Run {run_id}, wave {repeat}-{concurrency}, request {index}]"
+                if args.long_prefix or args.warm_prefix:
+                    prefix += " " + ("Consider queue design, allocation lifetime and performance tradeoffs. " * 1250)
+                return [{"role": "user", "content": f"{prefix} {prompt}"}]
+
             def run(index):
                 replica = (index + repeat) % len(urls)
-                prompt = CODE_PROMPTS[index % len(CODE_PROMPTS)]
-                message = f"[Run {run_id}, wave {repeat}-{concurrency}, request {index}] {prompt}"
-                result = stream_chat(urls[replica], [{"role": "user", "content": message}], 512)
+                result = stream_chat(urls[replica], messages(index), args.output_cap, args.temperature, thinking=True)
                 return {"replica": replica, **{k: v for k, v in result.items() if k not in {"text_head", "full_text"}}}
 
+            if args.warm_prefix:
+                def prime(index):
+                    replica = (index + repeat) % len(urls)
+                    stream_chat(urls[replica], messages(index), 1, thinking=True)
+
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    list(pool.map(prime, range(concurrency)))
             started = time.perf_counter()
             with ThreadPoolExecutor(max_workers=concurrency) as pool:
                 requests = list(pool.map(run, range(concurrency)))
             wall_s = time.perf_counter() - started
-            if any(row["cached_tokens"] for row in requests):
-                raise RuntimeError("Cold wave unexpectedly reused cached prompt tokens")
             wave = {
                 "repeat": repeat + 1,
                 "concurrency": concurrency,
@@ -58,6 +89,7 @@ def main():
                 "median_ttft_ms": statistics.median(row["ttft_ms"] for row in requests),
                 "median_request_decode_tok_s": statistics.median(row["decode_tok_s"] for row in requests),
                 "requests": requests,
+                "expected_prefix_hits": all(bool(row["cached_tokens"]) == args.warm_prefix for row in requests),
             }
             receipt["waves"].append(wave)
             args.out.write_text(json.dumps(receipt, indent=2) + "\n")

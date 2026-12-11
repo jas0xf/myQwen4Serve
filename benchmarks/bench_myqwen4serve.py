@@ -150,6 +150,7 @@ def stream_chat(
     temperature: float = 0.0,
     extra_headers: dict[str, str] | None = None,
     timeout: int = 300,
+    thinking: bool | None = None,
 ) -> dict[str, Any]:
     payload = {
         "model": MODEL,
@@ -159,6 +160,8 @@ def stream_chat(
         "stream": True,
         "stream_options": {"include_usage": True},
     }
+    if thinking is not None:
+        payload["chat_template_kwargs"] = {"enable_thinking": thinking}
     headers = {"Content-Type": "application/json"}
     if extra_headers:
         headers.update(extra_headers)

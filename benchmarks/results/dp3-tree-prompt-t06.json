@@ -1,0 +1,168 @@
+{
+  "schema": "dp3-code-repeat-v1",
+  "timestamp_utc": "2026-12-11T09:38:02.818478+00:00",
+  "model": "qwen4-35b-a3b",
+  "topology": "DP3 (3x TP1), direct round-robin",
+  "temperature": 0.6,
+  "max_output_tokens": 384,
+  "prompt_suite": "First PROMPTS entry in bench_tree_ab.py",
+  "prefix_mode": "cold",
+  "thinking": true,
+  "system_before": {
+    "gpus": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40230,
+        "vram_free_mib": 254,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 42,
+        "power_w": 44.85
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40332,
+        "vram_free_mib": 152,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 37,
+        "power_w": 39.81
+      },
+      {
+        "gpu": 2,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 35560,
+        "vram_free_mib": 4924,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 42,
+        "power_w": 43.61
+      }
+    ],
+    "host_ram_gib": {
+      "MemTotal": 91.99,
+      "MemAvailable": 12.58,
+      "SwapTotal": 140.0,
+      "SwapFree": 131.91
+    }
+  },
+  "waves": [
+    {
+      "repeat": 1,
+      "concurrency": 1,
+      "wall_s": 2.6040495230117813,
+      "wall_output_tok_s": 147.46263333574194,
+      "median_ttft_ms": 74.1,
+      "median_request_decode_tok_s": 151.46,
+      "requests": [
+        {
+          "replica": 0,
+          "prompt_tokens": 73,
+          "cached_tokens": 0,
+          "completion_tokens": 384,
+          "ttft_ms": 74.1,
+          "decode_s": 2.529,
+          "total_s": 2.603,
+          "decode_tok_s": 151.46,
+          "e2e_tok_s": 147.53,
+          "tpot_ms": 6.602,
+          "max_gap_ms": 33.9,
+          "clean": true
+        }
+      ],
+      "expected_prefix_hits": true
+    },
+    {
+      "repeat": 2,
+      "concurrency": 1,
+      "wall_s": 2.9002169190207496,
+      "wall_output_tok_s": 132.403889337235,
+      "median_ttft_ms": 92.5,
+      "median_request_decode_tok_s": 136.47,
+      "requests": [
+        {
+          "replica": 1,
+          "prompt_tokens": 73,
+          "cached_tokens": 0,
+          "completion_tokens": 384,
+          "ttft_ms": 92.5,
+          "decode_s": 2.807,
+          "total_s": 2.899,
+          "decode_tok_s": 136.47,
+          "e2e_tok_s": 132.46,
+          "tpot_ms": 7.328,
+          "max_gap_ms": 33.9,
+          "clean": true
+        }
+      ],
+      "expected_prefix_hits": true
+    },
+    {
+      "repeat": 3,
+      "concurrency": 1,
+      "wall_s": 1.193135646986775,
+      "wall_output_tok_s": 321.84102534341287,
+      "median_ttft_ms": 81.3,
+      "median_request_decode_tok_s": 344.74,
+      "requests": [
+        {
+          "replica": 2,
+          "prompt_tokens": 73,
+          "cached_tokens": 0,
+          "completion_tokens": 384,
+          "ttft_ms": 81.3,
+          "decode_s": 1.111,
+          "total_s": 1.192,
+          "decode_tok_s": 344.74,
+          "e2e_tok_s": 322.08,
+          "tpot_ms": 2.901,
+          "max_gap_ms": 15.1,
+          "clean": true
+        }
+      ],
+      "expected_prefix_hits": true
+    }
+  ],
+  "system_after": {
+    "gpus": [
+      {
+        "gpu": 0,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40230,
+        "vram_free_mib": 254,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 43,
+        "power_w": 45.17
+      },
+      {
+        "gpu": 1,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 40332,
+        "vram_free_mib": 152,
+        "vram_total_mib": 40960,
+        "util_pct": 0,
+        "temp_c": 38,
+        "power_w": 53.46
+      },
+      {
+        "gpu": 2,
+        "name": "NVIDIA CMP 170HX",
+        "vram_used_mib": 35560,
+        "vram_free_mib": 4924,
+        "vram_total_mib": 40960,
+        "util_pct": 100,
+        "temp_c": 47,
+        "power_w": 178.87
+      }
+    ],
+    "host_ram_gib": {
+      "MemTotal": 91.99,
+      "MemAvailable": 12.55,
+      "SwapTotal": 140.0,
+      "SwapFree": 131.91
+    }
+  }
+}

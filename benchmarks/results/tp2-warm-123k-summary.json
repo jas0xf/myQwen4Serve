@@ -1,0 +1,29 @@
+{
+  "source_receipt": "tp2-seal2-uva-hcfuse96-44gib-fullcg-128k.json",
+  "topology": "TP2 (2x CMP 170HX)",
+  "temperature": 0,
+  "kv_tier": "Seal2 / HiSparse (22 GiB host per rank)",
+  "measurement": "Archived single-client warm HTTP decode",
+  "warm_decode": [
+    {
+      "run": 0,
+      "prompt_tokens": 122960,
+      "completion_tokens": 504,
+      "cached_tokens": 117504,
+      "decode_tok_s": 376.37,
+      "ttft_s": 0.7008,
+      "decode_s": 1.3364,
+      "total_s": 2.0372
+    },
+    {
+      "run": 1,
+      "prompt_tokens": 122960,
+      "completion_tokens": 465,
+      "cached_tokens": 117504,
+      "decode_tok_s": 364.87,
+      "ttft_s": 0.714,
+      "decode_s": 1.2717,
+      "total_s": 1.9857
+    }
+  ]
+}

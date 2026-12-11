@@ -38,6 +38,36 @@ python3 benchmarks/bench_dp3_repeat.py --out dp3-code-repeat.json
 
 [Per-request results](results/dp3-code-repeat.json) · [Earlier scaling sweep](results/myqwen4serve-dp3-metrics.json)
 
+## DP3 coding concurrency grid
+
+The expanded grid ran three cold waves per client count and temperature with thinking enabled and a 512-token output cap. These are wall-clock output rates. The range gives the fastest and slowest of the three waves.
+
+| Clients | Temp 0 median tok/s | Temp 0 range | Temp 0.6 median tok/s | Temp 0.6 range |
+|---:|---:|---:|---:|---:|
+| 1 | 202.5 | 161.7–276.8 | 160.3 | 142.7–245.2 |
+| 3 | 509.2 | 502.5–519.5 | 471.9 | 439.0–497.6 |
+| 6 | 977.3 | 963.5–1,025.8 | 871.1 | 852.8–873.3 |
+| 12 | 1,692.6 | 1,675.6–1,697.8 | 1,596.3 | 1,537.7–1,632.7 |
+| 18 | 2,028.3 | 1,924.4–2,037.6 | 1,919.4 | 1,889.4–1,956.5 |
+| 24 | 2,373.9 | 2,241.5–2,380.3 | 2,211.8 | 2,109.4–2,222.7 |
+
+[Temp 0 receipt](results/dp3-code-grid-t0.json) · [Temp 0.6 receipt](results/dp3-code-grid-t06.json)
+
+## DP3 24-client cache comparison
+
+Three cold and three primed waves used the same coding questions and 13,830–13,841 input tokens per request. All requests delivered 384 output tokens at temperature 0 with thinking enabled. Priming finished before the warm timer started.
+
+| Cache state | Wall output tok/s, median | Range across waves | TTFT¹ | Cached tokens per request |
+|---|---:|---:|---:|---:|
+| Cold | 447.4 | 446.7–447.5 | 8,579.2 ms | 0 |
+| Warm | 1,890.9 | 1,870.2–1,903.8 | 260.6 ms | 13,824 |
+
+¹ Median of the three per-wave medians.
+
+A 4.7K pilot reported zero prefix hits after priming. The retained warm waves use longer inputs and require all 24 responses to report cached tokens.
+
+[Cold receipt](results/dp3-code-long-cold24.json) · [Warm receipt](results/dp3-code-long-warm24.json)
+
 ## Single-client prompt suites
 
 Historical DP3 run on one replica over HTTP SSE. Each suite used different prompts. These rows report the mean across prompts and the fastest individual request.
@@ -52,6 +82,25 @@ Historical DP3 run on one replica over HTTP SSE. Each suite used different promp
 | Math | 0.6 | 3 | 1,024 | 310.6 | 329.5 | 76.4 ms |
 
 [Single-client receipt](results/myqwen4serve-dp3-metrics.json)
+
+## Single-client tree prompt repeats
+
+The archived paired single-client wave at temperature 0.6 delivered **319.3 wall output tok/s** with tree verification and **228.0 tok/s** with linear DFlash2. Its tree decode-window rate was **335.2 tok/s**.
+
+A fresh pass reused the first tree-ablation user question with the repeat harness's request header in the message, rotated through the three TP1 replicas, and held temperature at 0.6 and the output cap at 384. All three requests delivered 384 tokens with zero cached tokens. Wall output was **132.4, 147.5, and 321.8 tok/s** (sorted, median **147.5**). The fresh pass only exercised the tree-enabled deployment.
+
+[Fresh receipt](results/dp3-tree-prompt-t06.json) · [Archived paired tree arm](results/tree-ab-B_tree_N7_cg_exact.json) · [Archived linear arm](results/tree-ab-A_base_98k.json)
+
+## Single-client long-context follow-ups
+
+| Configuration | Input tokens | Cached tokens | Follow-up TTFT | Follow-up decode tok/s | Cold passkey check |
+|---|---:|---:|---:|---:|---|
+| DP3 | 66,058 | 62,208 | 665 ms | 286.8 | Passed |
+| DP3 | 270,549 | 269,568 | 296 ms | 222.5 | Passed |
+| Seal2 host spill, FP8 QSA indexer | 260,025 | 248,832 | 2.908 s | 281.7 | Passed |
+| TP2 | 122,960 | 117,504 | 701–714 ms | 364.9–376.4 | — |
+
+[DP3 long-context receipt](results/myqwen4serve-dp3-metrics.json) · [Host-spill receipt](results/seal2-sm80fp8idx-b2048-260k-needle-fullcg.json) · [TP2 timing extract](results/tp2-warm-123k-summary.json)
 
 ## Cached contexts and retrieval
 

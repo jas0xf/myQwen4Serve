@@ -1,17 +1,20 @@
 # myQwen4Serve
 
-**2,366 output tok/s at 24 concurrent coding requests** on three NVIDIA CMP 170HX 40 GiB GPUs. That is the median of three cold HTTP streaming waves, with a range of 2,308–2,386 tok/s and 512 output tokens per request. [Raw runs](benchmarks/results/dp3-code-repeat.json)
+Qwen4-35B-A3B serving on NVIDIA Ampere SM80 with vLLM, DFlash2 tree verification, FP8 KV, and a Seal2/HiSparse host cache. DP3 runs one replica per GPU. Hybrid DP2 runs one TP2 replica plus one TP1 replica.
 
-myQwen4Serve runs Qwen4-35B-A3B on vLLM for Ampere SM80. The stack includes DFlash2 tree verification, FP8 main KV and QSA indexing, Seal2 host KV through HiSparse, and a shared host memory mapping for the PLE table. The DP3 launcher runs one replica per GPU. Hybrid DP2 runs one TP2 replica plus one TP1 replica.
+## Measured highlights
 
-| Workload | Configuration | Measured result |
-|---|---|---|
-| Short coding, 1 client | DP3, one prompt repeated across 3 replicas | 222 tok/s median per-request decode |
-| Short coding, 12 clients | DP3, 3 waves | 1,686 tok/s median wall-clock aggregate |
-| Short coding, 24 clients | DP3, 3 waves | 2,366 tok/s median wall-clock aggregate |
-| 12 cached histories of about 1M tokens each | Hybrid DP2, 8 TP2 + 4 TP1 | 107 aggregate tok/s at 256 output tokens per request and 246 aggregate tok/s at 512. All 12 hit the 999,936-token prefix in both waves. Exact passkey retrieval was 7/12 and 1/12, respectively. |
+| Workload | Measured result | Setup |
+|---|---:|---|
+| Single-client tree verification | **321.8 output tok/s** peak | One CMP 170HX, temperature 0.6, 384 output tokens. Three fresh runs ranged from 132.4 to 321.8 tok/s. The archived paired run measured **319.3** with tree and **228.0** with linear DFlash2. [Fresh runs](benchmarks/results/dp3-tree-prompt-t06.json) · [Paired tree receipt](benchmarks/results/tree-ab-B_tree_N7_cg_exact.json) |
+| Single-client math | **329.5 decode tok/s** peak | One CMP 170HX, temperature 0.6. Mean across three prompts was 310.6 tok/s. [Math receipt](benchmarks/results/myqwen4serve-dp3-metrics.json) |
+| Single-client warm long context | **376.4 decode tok/s** peak | Two CMP 170HX GPUs in TP2, 122,960 input tokens with 117,504 cached. The two runs reached 364.9 and 376.4 tok/s. [TP2 receipt](benchmarks/results/tp2-warm-123k-summary.json) |
+| 24 concurrent cold coding requests | **2,366 aggregate tok/s** median | Three CMP 170HX GPUs in DP3. Three waves ranged from 2,308 to 2,386 tok/s. [Repeat receipt](benchmarks/results/dp3-code-repeat.json) |
+| 24 concurrent coding requests, cached 13.8K inputs | **1,891 aggregate tok/s** median | DP3, 384 output tokens per request. All 72 warm responses reused 13,824 tokens each across three waves. The matched cold median was 447 tok/s. [Paired cache benchmark](benchmarks/README.md#dp3-24-client-cache-comparison) |
+| 24 concurrent requests, archived burst | **3,096 aggregate tok/s** observed | DP3, temperature 0, one 2.977 s wave. The archive has summary metrics and lacks per-request cache counts. [Burst receipt](benchmarks/results/dp3-3gpu-superopt-bench.json) |
+| 12 cached histories of about 1M tokens each | **107 and 246 aggregate tok/s** | Hybrid DP2, 256 and 512 output tokens per request. All 12 reused 999,936 tokens in each wave. Exact passkeys were found in 7/12 and 1/12 replies. [1M receipt](benchmarks/results/swarm-3gpu-full-12x1m.json) |
 
-Short coding used local prompts of 79–91 input tokens at temperature 0. Wall-clock aggregate counts all output tokens divided by the time from launching the wave until the final stream closes. The long-context row uses a separate setup and fixture. [Benchmarks, setup, and receipts](benchmarks/README.md)
+Wall-clock output rates include prefill, queueing, and the slowest stream. Decode rates start at the first visible output event. The **222.1 tok/s** single-client coding median comes from a different, greedy workload and has its own row in the [benchmark guide](benchmarks/README.md).
 
 ## How it works
 
