@@ -24,7 +24,7 @@ Standard DFlash2 generates a `7 × 16 × 16` conditional transition score lattic
 4. **Mamba Block-Boundary Safety**:
    - vLLM's Mamba prefix-cache alignment kernels (`preprocess_mamba_align_fused_kernel` and `postprocess_mamba_fused_kernel`) migrate GDN + PLE state across `block_size` (`2304` / `6912`) boundaries assuming linear slot offsets.
    - `tree_selector.cu` automatically drops to a greedy linear chain within `[block_size - 2*(N+1) - 4, block_size + (N+1) + 4]` (~1.4% of steps), and `_sync_tree_from_mamba_reset_kernel` resyncs GDN/PLE taps whenever `num_accepted_tokens_gpu <= 1`.
-   - The [tree benchmark receipts](../benchmarks/README.md#tree-verifier-ablation) cover the tested prompts and sampling settings.
+   - The [tree benchmark receipts](../benchmarks/README.md#tree-verification-ablation) cover the tested prompts and sampling settings.
 
 ---
 

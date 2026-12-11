@@ -8,7 +8,7 @@ The repeated DP3 coding run used Qwen4-35B-A3B, DFlash2 with tree verification e
 
 [Seppia](https://github.com/sfumato-ai/seppia#benchmarks) separates in-process measurements from HTTP SSE results and publishes workloads, setup, and raw results. We follow that reporting structure. The sweeps here use the repository's own prompts, hardware and weights. A direct comparison would require a shared prompt suite, transport, model weights, cache conditions and hardware.
 
-The replayed DP3 profile used these settings on each replica.
+The production DP3 runs used the configuration below on each replica. Tree verification is part of this configuration throughout. The separate ablation at the end is the only comparison that changes the verifier.
 
 | Serving parameter | Value |
 |---|---|
@@ -22,8 +22,6 @@ The replayed DP3 profile used these settings on each replica.
 | Speculation | DFlash2, 7 draft tokens, tree mode on, internal tree temperature 1.5, block rejection sampling |
 | Graph mode | `FULL_AND_PIECEWISE` |
 
-For the full coding grid and the matched 24-client cache test, set `--clients 1,3,6,12,18,24 --output-cap 512` with `--temperature 0` or `0.6`. For the cache comparison use `--clients 24 --output-cap 384 --temperature 0` with `--long-prefix` for cold and `--warm-prefix` for warm.
-
 ## Metrics
 
 | Metric | Definition |
@@ -35,27 +33,23 @@ For the full coding grid and the matched 24-client cache test, set `--clients 1,
 
 The performance tables use wall output tok/s throughout. Raw receipts retain decode-window diagnostics and per-request rates.
 
-## DP3 cold coding waves
+## Production DP3
 
-Three runs at each concurrency, measured directly against the replicas using HTTP SSE. Requests were assigned round-robin with the starting replica rotated across repeats. At one client, each repeat used the first coding prompt on a different replica. Temperature was 0, prompts had 79–91 input tokens, all submitted requests returned 512 output tokens, and all reported zero cached input tokens. One untimed warmup request ran on each replica before measurement.
+### Single-client tasks
 
-| Clients | Wall output tok/s, median | Range across 3 waves | TTFT¹ |
-|---:|---:|---:|---:|
-| 1 | 215.8 | 187.1–286.6 | 70.7 ms |
-| 12 | 1,685.5 | 1,567.3–1,693.3 | 217.7 ms |
-| 24 | 2,366.2 | 2,308.0–2,385.6 | 256.7 ms |
+Historical HTTP chat sweep on one TP1 replica, with zero cached tokens. The harness used the server’s default thinking setting. Each cell reports the median and range across prompts.
 
-¹ Median of the three per-wave medians.
+| Task | Prompts | Input tokens | Output tokens | Temp 0 wall tok/s | Temp 0.6 wall tok/s |
+|---|---:|---:|---:|---:|---:|
+| Short | 4 | 40–49 | 512 | 150.5 (142.6–161.1) | 168.5 (153.2–179.8) |
+| Code | 4 | 53–63 | 1,024 | 206.8 (192.2–247.3) | 194.6 (188.7–206.3) |
+| Math | 3 | 62–67 | 1,024 | 256.4 (244.8–272.8) | 307.2 (283.1–321.9) |
 
-```bash
-python3 benchmarks/bench_dp3_repeat.py --out dp3-code-repeat.json
-```
+[Task receipt](results/myqwen4serve-dp3-metrics.json)
 
-[Per-request results](results/dp3-code-repeat.json) · [Earlier scaling sweep](results/myqwen4serve-dp3-metrics.json)
+### Concurrency and temperature
 
-## DP3 coding concurrency grid
-
-The expanded grid ran three cold waves per client count and temperature with thinking enabled and a 512-token output cap. These are wall-clock output rates. The range gives the fastest and slowest of the three waves.
+Each cell reports the median and range across three waves. Requests used the repository coding prompts, cold cache, thinking enabled, and 512 output tokens per request. The load generator used HTTP SSE directly against the three replicas and assigned clients round-robin. At one client, the same first coding prompt ran once on each replica.
 
 | Clients | Temp 0 median tok/s | Temp 0 range | Temp 0.6 median tok/s | Temp 0.6 range |
 |---:|---:|---:|---:|---:|
@@ -66,9 +60,14 @@ The expanded grid ran three cold waves per client count and temperature with thi
 | 18 | 2,028.3 | 1,924.4–2,037.6 | 1,919.4 | 1,889.4–1,956.5 |
 | 24 | 2,373.9 | 2,241.5–2,380.3 | 2,211.8 | 2,109.4–2,222.7 |
 
-[Temp 0 receipt](results/dp3-code-grid-t0.json) · [Temp 0.6 receipt](results/dp3-code-grid-t06.json)
+```bash
+python3 benchmarks/bench_dp3_repeat.py --clients 1,3,6,12,18,24 --output-cap 512 --temperature 0 --out grid-t0.json
+python3 benchmarks/bench_dp3_repeat.py --clients 1,3,6,12,18,24 --output-cap 512 --temperature 0.6 --out grid-t06.json
+```
 
-## DP3 24-client cache comparison
+[Temp 0 receipt](results/dp3-code-grid-t0.json) · [Temp 0.6 receipt](results/dp3-code-grid-t06.json) · [Earlier three-point repeat](results/dp3-code-repeat.json) · [Original suite](results/myqwen4serve-dp3-metrics.json)
+
+### Prefix-cache reuse
 
 Three cold and three primed waves used the same coding questions and 13,830–13,841 input tokens per request. All requests delivered 384 output tokens at temperature 0 with thinking enabled. Priming finished before the warm timer started.
 
@@ -79,35 +78,45 @@ Three cold and three primed waves used the same coding questions and 13,830–13
 
 ¹ Median of the three per-wave medians.
 
-A 4.7K pilot reported zero prefix hits after priming. The retained warm waves use longer inputs and require all 24 responses to report cached tokens.
+```bash
+python3 benchmarks/bench_dp3_repeat.py --clients 24 --output-cap 384 --temperature 0 --long-prefix --out cold-24.json
+python3 benchmarks/bench_dp3_repeat.py --clients 24 --output-cap 384 --temperature 0 --warm-prefix --out warm-24.json
+```
 
 [Cold receipt](results/dp3-code-long-cold24.json) · [Warm receipt](results/dp3-code-long-warm24.json)
 
-## DP3 raw systems burst
+### Peak repeats
 
-The archived peak was **3,096 wall output tok/s** in one 24-client wave. The Antigravity log records temperature 0, an explicit open `<think>` block, a 384-token cap, EOS ignored, unique cache salts, and round-robin dispatch to three TP1 replicas. The archived summary lacks per-request usage. The prompt text is preserved as `BURST_PROMPT` in the runner.
+Both cases used the production configuration above, thinking enabled, cold cache, and 384 output tokens per request. Each case ran three times. The two cases use fixed prompts and API paths specified below, so these are separate peak checks.
 
-On the current DP3 build the replay produced **2,586.7**, **2,642.6**, and **2,509.6 wall output tok/s**. Each of the 72 requests reported **70 input tokens, 0 cached tokens, and 384 output tokens**. The replay did not reproduce the archived peak.
+| Clients | Temperature | Input tokens per request | Median wall output tok/s | Range across 3 waves | Receipt |
+|---:|---:|---:|---:|---:|---|
+| 1 | 0.6 | 73 | 147.5 | 132.4–321.8 | [Raw results](results/dp3-tree-prompt-t06.json) |
+| 24 | 0 | 70 | 2,586.7 | 2,509.6–2,642.6 | [Raw results](results/dp3-burst-repeat.json) |
 
-```bash
-python3 benchmarks/bench_dp3_repeat.py --clients 24 --temperature 0 --output-cap 384 --burst-prompt --out dp3-burst-repeat.json
-```
-
-[Replay receipt](results/dp3-burst-repeat.json) · [Archived peak](results/dp3-3gpu-superopt-bench.json)
-
-## Single-client tree prompt repeats
-
-The archived paired single-client wave at temperature 0.6 delivered **319.3 wall output tok/s** with tree verification and **228.0 tok/s** with linear DFlash2.
-
-A fresh pass reused the first tree-ablation user question with the repeat harness's request header in the message, rotated through the three TP1 replicas, and held temperature at 0.6 and the output cap at 384. Thinking was enabled explicitly. Each request used 73 input tokens and delivered 384 output tokens with zero cached tokens. Wall output was **132.4, 147.5, and 321.8 tok/s** (sorted, median **147.5**). The fresh pass only exercised the tree-enabled deployment.
+The one-client run used `/v1/chat/completions` and the first user question from the ablation harness. The 24-client run used `/v1/completions`, the exact archived prompt preserved as `BURST_PROMPT`, an open thinking block, unique cache salts, request index as seed, and EOS ignored. Every fresh request reported zero cached tokens.
 
 ```bash
-python3 benchmarks/bench_dp3_repeat.py --clients 1 --temperature 0.6 --output-cap 384 --tree-prompt --out dp3-tree-prompt-t06.json
+python3 benchmarks/bench_dp3_repeat.py --clients 1 --temperature 0.6 --output-cap 384 --tree-prompt --out peak-1.json
+python3 benchmarks/bench_dp3_repeat.py --clients 24 --temperature 0 --output-cap 384 --burst-prompt --out peak-24.json
 ```
 
-[Fresh receipt](results/dp3-tree-prompt-t06.json) · [Archived paired tree arm](results/tree-ab-B_tree_N7_cg_exact.json) · [Archived linear arm](results/tree-ab-A_base_98k.json)
+An [archived 24-client wave](results/dp3-3gpu-superopt-bench.json) recorded 3,096 wall output tok/s with the same request parameters as the second row. It has summary metrics only and the fresh repeats did not reach that rate.
 
 ## Cached contexts and retrieval
+
+### Single-client context length
+
+Historical DP3 HTTP chat runs at temperature 0. Each row shows the timings for a priming request and a different follow-up on the same session. The cold passkey check and the warm timing use separate requests.
+
+| Warm input tokens | Cached tokens | Warm output tokens | Warm TTFT | Warm wall output tok/s | Cold passkey |
+|---:|---:|---:|---:|---:|---|
+| 66,058 | 62,208 | 512 | 665 ms | 209.2 | Found |
+| 270,549 | 269,568 | 512 | 296 ms | 197.5 | Found |
+
+[Single-client context receipt](results/myqwen4serve-dp3-metrics.json)
+
+### Concurrent cached histories
 
 The 66K wave and the 1M waves came from different runs. The 1M receipt used eight agents on TP2 and four on TP1. Priming took 914.65 s and finished before the timed waves. The 1M waves sent exactly 1,000,012 and 1,000,008 input tokens per request at temperature 0, with a closed thinking block in the raw prompt and EOS ignored.
 
@@ -121,7 +130,7 @@ These are individual waves. The 1M results show KV reuse under concurrent load. 
 
 [DP3 66K receipt](results/myqwen4serve-dp3-metrics.json) · [Hybrid DP2 1M receipt](results/swarm-3gpu-full-12x1m.json)
 
-## Tree-verifier ablation
+## Tree verification ablation
 
 Historical single-GPU linear DFlash2 versus tree verification, using the 98K draft vocabulary and a 384-token output cap. Each row comes from one wave per arm.
 
