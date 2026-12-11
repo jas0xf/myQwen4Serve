@@ -2,13 +2,44 @@
 
 Qwen4-35B-A3B serving on NVIDIA Ampere SM80 with vLLM, DFlash2 tree verification, FP8 KV, and a Seal2/HiSparse host cache. DP3 runs one replica per GPU. Hybrid DP2 runs one TP2 replica plus one TP1 replica.
 
-## Performance
+## Benchmarks
 
-On three CMP 170HX GPUs in DP3, the highest verified end-to-end rates in our repeated tests were **322 output tok/s with one client** and **2,643 output tok/s with 24 clients**. The 24-client coding sweep reached a median of **2,374 output tok/s**.
+Measured on three NVIDIA CMP 170HX GPUs (40 GiB each). Throughput is **output tokens per second over the full request or wave**, including time to first token.
 
-Hybrid DP2 also completed two concurrent waves with **12 cached histories of about 1M tokens each**. All twelve reused their cached prefixes in both waves. Exact passkey retrieval was 7/12 and 1/12.
+### Peak throughput
 
-[Full benchmark tables, serving settings, commands, and raw results](benchmarks/README.md)
+| Clients | Input / output tokens per client | Temperature | Peak tok/s | Median tok/s |
+|---:|---:|---:|---:|---:|
+| 1 | 73 / 384 | 0.6 | **321.8** | 147.5 |
+| 24 | 70 / 384 | 0.0 | **2,642.6** | 2,586.7 |
+
+DP3, thinking on, cold cache, three repeats per row. [Settings and raw results](benchmarks/README.md#peak-repeats)
+
+### Coding throughput by concurrency
+
+DP3, cold cache, 512 output tokens per client. Each cell is the median of three waves.
+
+| Concurrent clients | Temp 0.0 tok/s | Temp 0.6 tok/s |
+|---:|---:|---:|
+| 1 | 202.5 | 160.3 |
+| 3 | 509.2 | 471.9 |
+| 6 | 977.3 | 871.1 |
+| 12 | 1,692.6 | 1,596.3 |
+| 18 | 2,028.3 | 1,919.4 |
+| 24 | **2,373.9** | **2,211.8** |
+
+[Run ranges, settings, and raw results](benchmarks/README.md#concurrency-and-temperature)
+
+### Cached-context throughput
+
+| Configuration | Clients | Input / output tokens per client | Cache reuse | Aggregate tok/s | Passkeys found |
+|---|---:|---:|---|---:|---:|
+| DP3 | 24 | ~13.8K / 384 | 13,824 tokens per client | **1,890.9** | — |
+| DP3 | 12 | ~66K / 384 | 94.4% of input tokens | **1,068.4** | 12/12 |
+| Hybrid DP2 | 12 | ~1M / 256 | 999,936 tokens per client | **106.86** | 7/12 |
+| Hybrid DP2 | 12 | ~1M / 512 | 999,936 tokens per client | **245.63** | 1/12 |
+
+The 24-client result is a three-wave median. The other rows are individual waves. [Cache comparison](benchmarks/README.md#prefix-cache-reuse) · [Long-context results](benchmarks/README.md#concurrent-cached-histories)
 
 ## How it works
 
